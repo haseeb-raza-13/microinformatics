@@ -74,6 +74,8 @@ async function run() {
   const link = (await db.course.findUniqueOrThrow({ where: { id: free.id }, select: { materialsUrl: true } })).materialsUrl;
   const paidLink = (await db.course.findUniqueOrThrow({ where: { id: paid.id }, select: { materialsUrl: true } })).materialsUrl;
   check("free course has a materials link", !!link);
+  const videos = await db.lesson.findMany({ where: { videoUrl: { not: null } }, select: { videoUrl: true } });
+  const showsVideo = (text: string) => videos.some((v) => text.includes(v.videoUrl!));
   const shows = (text: string, url: string | null) => !!url && text.includes(url);
 
   // Hosting
@@ -82,7 +84,7 @@ async function run() {
   check("sitemap lists courses", (await guest.request("GET", "/sitemap.xml")).text.includes(`/courses/${free.slug}`));
   for (const path of ["/", "/courses", `/courses/${free.slug}`, `/courses/${paid.slug}`, "/api/courses", `/api/courses/${free.id}`, `/api/courses/${paid.id}`]) {
     const { text } = await guest.request("GET", path);
-    check(`materials link not exposed on ${path.replace(free.id, "[free]").replace(paid.id, "[paid]")}`, !shows(text, link) && !shows(text, paidLink) && !text.includes("materialsUrl"));
+    check(`materials link not exposed on ${path.replace(free.id, "[free]").replace(paid.id, "[paid]")}`, !shows(text, link) && !shows(text, paidLink) && !text.includes("materialsUrl") && !showsVideo(text));
   }
 
   // Public pages
@@ -132,6 +134,7 @@ async function run() {
   check("lessons open after enrolling", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 200);
   check("materials link shown on the course page", shows((await student.request("GET", `/courses/${free.slug}`)).text, link));
   check("materials link shown in the lessons", shows((await student.request("GET", `/courses/${free.slug}/learn`)).text, link));
+  check("lesson video shown to the student", showsVideo((await student.request("GET", `/courses/${free.slug}/learn`)).text));
   check("paid materials stay hidden", !shows((await student.request("GET", `/courses/${paid.slug}`)).text, paidLink));
   check("paid course cannot be taken free", (await student.request("POST", `/api/courses/${paid.id}/enroll`)).status === 402);
   const lessons = free.sections.flatMap((s) => s.lessons);

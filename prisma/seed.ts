@@ -448,16 +448,28 @@ async function main() {
 
   }
 
-  // ─── Course materials (public repositories linked in the instructor's CV) ──
+  // ─── Course materials and recordings ─────────────────────────
   // Fills empty links only, so a link changed in the admin panel is kept.
   const materials = {
-    "git-and-github-bootcamp": "git_practice",
-    "smart-summer-internship-mlops": "mlops-projects",
+    "git-and-github-bootcamp": "https://drive.google.com/drive/folders/1LwK78Hifz1Dd10BGp-cw0yiXq97ui1RW",
+    "smart-summer-internship-mlops": "https://github.com/haseeb-raza-13/mlops-projects",
   };
-  for (const [slug, repo] of Object.entries(materials)) {
+  for (const [slug, materialsUrl] of Object.entries(materials)) {
     await prisma.course.updateMany({
       where: { slug, materialsUrl: null },
-      data: { materialsUrl: `https://github.com/haseeb-raza-13/${repo}` },
+      data: { materialsUrl },
+    });
+  }
+  // Google Drive file ids; the /preview address plays inside the lesson page.
+  const recordings = {
+    "git-session-1-fundamentals": "1AYYF9K60cocHRgQ-kiVQIqGq-8rifdcY",
+    "git-session-2-branching-merging": "1wQU_9xS_A4aFPN_t3JNlMyXsRAosecfI",
+    "git-session-3-github-collaboration": "1FhJRMc9V-5EyVPmeP84fS_1iqI7fbzm6",
+  };
+  for (const [slug, fileId] of Object.entries(recordings)) {
+    await prisma.lesson.updateMany({
+      where: { slug, videoUrl: null, section: { course: { slug: "git-and-github-bootcamp" } } },
+      data: { videoUrl: `https://drive.google.com/file/d/${fileId}/preview` },
     });
   }
 
