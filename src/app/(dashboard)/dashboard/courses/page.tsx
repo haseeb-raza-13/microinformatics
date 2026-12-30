@@ -20,6 +20,7 @@ export default async function DashboardCoursesPage() {
           id: true,
           title: true,
           slug: true,
+          status: true,
           thumbnailUrl: true,
           category: true,
           level: true,

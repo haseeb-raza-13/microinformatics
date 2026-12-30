@@ -16,7 +16,7 @@ export default async function DashboardPage() {
       where: { userId: session.user.id },
       include: {
         course: {
-          select: { id: true, title: true, slug: true, thumbnailUrl: true, sections: { include: { lessons: { select: { id: true } } } } },
+          select: { id: true, title: true, slug: true, status: true, thumbnailUrl: true, sections: { include: { lessons: { select: { id: true } } } } },
         },
       },
       orderBy: { enrolledAt: "desc" },
