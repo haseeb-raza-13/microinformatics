@@ -88,7 +88,7 @@ export function CourseCard({ course }: CourseCardProps) {
                   {formatDuration(course.durationHours)}
                 </span>
               )}
-              {course._count?.enrollments !== undefined && (
+              {!!course._count?.enrollments && (
                 <span className="flex items-center gap-1">
                   <Users className="w-3 h-3" />
                   {course._count.enrollments}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { contactLink } from "@/constants/programs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toaster";
@@ -10,12 +11,13 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 interface EnrollButtonProps {
   courseId: string;
   courseSlug: string;
+  courseTitle: string;
   price: number;
   isEnrolled: boolean;
   isLoggedIn: boolean;
 }
 
-export function EnrollButton({ courseId, courseSlug, price, isEnrolled, isLoggedIn }: EnrollButtonProps) {
+export function EnrollButton({ courseId, courseSlug, courseTitle, price, isEnrolled, isLoggedIn }: EnrollButtonProps) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -33,7 +35,7 @@ export function EnrollButton({ courseId, courseSlug, price, isEnrolled, isLogged
   if (price > 0) {
     return (
       <Button variant="gradient" size="lg" className="w-full" asChild>
-        <Link href="/contact">Contact us to enroll</Link>
+        <Link href={contactLink(`Enrol: ${courseTitle}`)}>Contact us to enroll</Link>
       </Button>
     );
   }

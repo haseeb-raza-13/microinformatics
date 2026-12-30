@@ -79,10 +79,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
               <p className="text-lg text-muted mb-6">{course.description}</p>
 
               <div className="flex flex-wrap items-center gap-5 text-base text-muted">
+                {course._count.enrollments > 0 && (
                 <span className="flex items-center gap-1.5">
                   <Users className="w-4 h-4 text-primary" />
                   {course._count.enrollments} students
                 </span>
+                )}
                 {course.durationHours && (
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-primary" />
@@ -126,6 +128,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 <EnrollButton
                   courseId={course.id}
                   courseSlug={course.slug}
+                  courseTitle={course.title}
                   price={course.price}
                   isEnrolled={isEnrolled}
                   isLoggedIn={!!session}

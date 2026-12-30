@@ -81,7 +81,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
             />
           ) : (
             <>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-8">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                 {courses.map((course: (typeof courses)[0]) => (
                   <CourseCard key={course.id} course={course} />
                 ))}

@@ -21,6 +21,7 @@ Needs Node.js 22 or 24, and a MySQL 8 or MariaDB database.
 | `npm test` | Unit tests |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | Code style and common mistakes |
+| `npm run test:smoke` | Full test of the built site with a local database; sends no email |
 | `npm run build` | Production build (no database needed) |
 
 ## Database changes

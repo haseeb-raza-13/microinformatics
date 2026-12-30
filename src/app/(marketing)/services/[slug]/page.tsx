@@ -106,16 +106,16 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         {/* CTA */}
         <div className="rounded-3xl p-8 text-center mb-10"
           style={{ background: `linear-gradient(135deg, ${color}10, #E8C01018)`, border: `1px solid ${color}25` }}>
-          <h2 className="text-2xl font-bold text-ink mb-3">Ready to Get Started?</h2>
+          <h2 className="text-2xl font-bold text-ink mb-3">Have a project like this?</h2>
           <p className="text-muted mb-6">
-            Tell us about your project and we&apos;ll send you a custom proposal within 48 hours.
+            Tell us what you need and we will suggest a way forward.
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-primary-hover transition-colors"
             
           >
-            Request a Proposal <ArrowRight className="w-4 h-4" />
+            Talk to us <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
