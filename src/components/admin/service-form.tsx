@@ -77,9 +77,9 @@ export function ServiceForm({ service }: { service?: Service }) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl mx-auto space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl mx-auto space-y-6 [&_label]:text-[#d1d5db]">
       <div className="flex items-center justify-between mb-2">
-        <h1 className="text-2xl font-bold text-white">{service ? "Edit Service" : "New Service"}</h1>
+        <h1 className="text-2xl font-bold text-ink">{service ? "Edit Service" : "New Service"}</h1>
         <div className="flex gap-3">
           {service && (
             <Button type="button" variant="outline" onClick={deleteService} className="text-[#ef4444] border-[#ef4444]/30 hover:bg-[#ef4444]/10">

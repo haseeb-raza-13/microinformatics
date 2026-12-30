@@ -19,8 +19,8 @@ export default async function AdminServicesPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Services</h1>
-          <p className="text-[#9ca3af] mt-1">{services.length} services</p>
+          <h1 className="text-2xl font-bold text-ink">Services</h1>
+          <p className="text-muted mt-1">{services.length} services</p>
         </div>
         <Link
           href="/admin/services/new"

@@ -39,10 +39,10 @@ export default async function DashboardPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-white">
+        <h1 className="text-2xl font-bold text-ink">
           Welcome back, {session.user.name?.split(" ")[0]}
         </h1>
-        <p className="text-[#9ca3af] mt-1">Here&apos;s your learning overview</p>
+        <p className="text-muted mt-1">Here&apos;s your learning overview</p>
       </div>
 
       {/* Stats */}
@@ -66,14 +66,14 @@ export default async function DashboardPage() {
       {/* Recent Courses */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-white">My Courses</h2>
+          <h2 className="text-lg font-bold text-ink">My Courses</h2>
           <Link href="/dashboard/courses" className="text-sm text-[#D44500] hover:text-[#60a5fa]">
             View all
           </Link>
         </div>
         <div className="space-y-3">
           {enrollmentData.length === 0 ? (
-            <div className="text-center py-10 text-[#9ca3af]">
+            <div className="text-center py-10 text-muted">
               No courses yet.{" "}
               <Link href="/courses" className="text-[#D44500] hover:underline">Browse courses</Link>
             </div>

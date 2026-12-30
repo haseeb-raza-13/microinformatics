@@ -103,9 +103,9 @@ export function BlogForm({ post }: { post?: BlogPost }) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-3xl mx-auto space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="max-w-3xl mx-auto space-y-6 [&_label]:text-[#d1d5db]">
       <div className="flex items-center justify-between mb-2">
-        <h1 className="text-2xl font-bold text-white">{post ? "Edit Post" : "New Blog Post"}</h1>
+        <h1 className="text-2xl font-bold text-ink">{post ? "Edit Post" : "New Blog Post"}</h1>
         <div className="flex gap-3">
           {post && (
             <Button type="button" variant="outline" onClick={deletePost} className="text-[#ef4444] border-[#ef4444]/30 hover:bg-[#ef4444]/10">
