@@ -2,8 +2,9 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { BookOpen, Award, Clock, ArrowRight } from "lucide-react";
+import { BookOpen, Award, Clock } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { ContinueLink } from "@/components/courses/continue-link";
 import { formatDateShort } from "@/lib/utils";
 
 export default async function DashboardPage() {
@@ -89,13 +90,7 @@ export default async function DashboardPage() {
                     {e.completedLessons}/{e.totalLessons} lessons · Enrolled {formatDateShort(e.enrolledAt)}
                   </p>
                 </div>
-                <Link
-                  href={`/courses/${e.course.slug}/learn`}
-                  className="shrink-0 flex items-center gap-1 text-xs text-[#D44500] hover:text-[#60a5fa] font-medium"
-                >
-                  {e.pct === 0 ? "Start" : e.pct === 100 ? "Review" : "Continue"}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <ContinueLink enrollment={e} />
               </div>
             ))
           )}
