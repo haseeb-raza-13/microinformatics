@@ -66,7 +66,7 @@ export function Toaster() {
           open
           className={cn(
             "flex items-start gap-3 rounded-xl border bg-white p-4 shadow-xl",
-            "border-line text-[#f9fafb]",
+            "border-line text-ink",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-80 data-[state=open]:slide-in-from-bottom-4"
           )}
