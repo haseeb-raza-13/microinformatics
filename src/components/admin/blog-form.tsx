@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 import { slugify } from "@/lib/utils";
 
 const schema = z.object({
@@ -93,11 +93,13 @@ export function BlogForm({ post }: { post?: BlogPost }) {
 
   const deletePost = async () => {
     if (!post || !confirm("Delete this post? This cannot be undone.")) return;
-    const res = await fetch(`/api/blog/${post.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/blog/${post.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Post deleted", variant: "success" });
       router.push("/admin/blog");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 import { slugify } from "@/lib/utils";
 
 const schema = z.object({
@@ -120,11 +120,13 @@ export function CourseForm({ course }: { course?: Course }) {
 
   const deleteCourse = async () => {
     if (!course || !confirm("Delete this course? This cannot be undone.")) return;
-    const res = await fetch(`/api/courses/${course.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/courses/${course.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Course deleted", variant: "success" });
       router.push("/admin/courses");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 

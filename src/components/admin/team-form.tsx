@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 
 const schema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -86,11 +86,13 @@ export function TeamForm({ member }: { member?: TeamMember }) {
 
   const deleteMember = async () => {
     if (!member || !confirm("Remove this team member?")) return;
-    const res = await fetch(`/api/team/${member.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/team/${member.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Member removed", variant: "success" });
       router.push("/admin/team");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 

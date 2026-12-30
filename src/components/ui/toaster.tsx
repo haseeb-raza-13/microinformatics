@@ -42,6 +42,16 @@ export function toast(opts: Omit<ToastType, "id">) {
   }, 5000);
 }
 
+/** Reports a failed request. Pass null when the server could not be reached. */
+export async function toastError(res: Response | null) {
+  const body = await res?.json().catch(() => null);
+  toast({
+    title: "Error",
+    description: body?.error ?? (res ? "Something went wrong" : "Could not reach the server. Please try again."),
+    variant: "error",
+  });
+}
+
 export function Toaster() {
   const [toasts, setToasts] = React.useState<ToastType[]>([]);
 

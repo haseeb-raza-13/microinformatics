@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 
 const schema = z.object({
   title: z.string().min(3, "Title required"),
@@ -68,11 +68,13 @@ export function ServiceForm({ service }: { service?: Service }) {
 
   const deleteService = async () => {
     if (!service || !confirm("Delete this service?")) return;
-    const res = await fetch(`/api/services/${service.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/services/${service.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Service deleted", variant: "success" });
       router.push("/admin/services");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 
