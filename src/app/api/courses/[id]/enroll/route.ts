@@ -4,6 +4,9 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendEnrollmentConfirmation } from "@/lib/mail";
 import { hasCourseAccess } from "@/lib/access";
+import { writeError } from "@/lib/api";
+
+const alreadyEnrolled = () => NextResponse.json({ error: "Already enrolled", enrolled: true }, { status: 409 });
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
@@ -31,15 +34,19 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       { status: 403 }
     );
   }
-  if (existing) {
-    return NextResponse.json({ error: "Already enrolled", enrolled: true }, { status: 409 });
-  }
+  if (existing) return alreadyEnrolled();
 
   // Free course — enroll immediately
   if (course.price === 0) {
-    const enrollment = await prisma.enrollment.create({
-      data: { userId: session.user.id, courseId: id, paidAmount: 0, status: "ACTIVE" },
-    });
+    let enrollment;
+    try {
+      enrollment = await prisma.enrollment.create({
+        data: { userId: session.user.id, courseId: id, paidAmount: 0, status: "ACTIVE" },
+      });
+    } catch (error) {
+      // Two requests at the same moment: the other one enrolled the student.
+      return (error as { code?: string }).code === "P2002" ? alreadyEnrolled() : writeError(error);
+    }
 
     await sendEnrollmentConfirmation({
       name: session.user.name ?? "Student",
