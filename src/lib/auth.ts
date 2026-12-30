@@ -1,4 +1,4 @@
-import { NextAuthOptions } from "next-auth";
+import { NextAuthOptions, type Session } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
@@ -84,14 +84,15 @@ export const authOptions: NextAuthOptions = {
           select: { role: true },
         });
         token.role = dbUser?.role;
+        if (!dbUser) token.id = undefined;
       }
       return token;
     },
     async session({ session, token }) {
-      if (token) {
-        session.user.id = token.id ?? "";
-        session.user.role = token.role ?? "";
-      }
+      // An empty session counts as signed out. This happens when the account was deleted.
+      if (!token.id) return {} as Session;
+      session.user.id = token.id;
+      session.user.role = token.role ?? "";
       return session;
     },
   },
