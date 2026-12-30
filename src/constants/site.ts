@@ -4,7 +4,7 @@ export const siteConfig = {
     "Advancing Data Science, AI & Bioinformatics through education, research, and innovation.",
   url: process.env.NEXT_PUBLIC_APP_URL ?? "https://microinformatics.org",
   domain: "microinformatics.org",
-  email: "info@microinformatics.org",
+  email: "hr@microinformatics.org",
   phone: "+92 339 1613132",
   phoneHref: "tel:+923391613132",
   legalName: "Microinformatics (Pvt.) Limited",
