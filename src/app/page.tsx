@@ -2,12 +2,11 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/home/hero-section";
 import { PartnerLogos } from "@/components/home/partner-logos";
-import { ThreePillarsSection } from "@/components/home/three-pillars-section";
+import { PathwaysSection } from "@/components/home/pathways-section";
 import { FeaturedCoursesSection } from "@/components/home/featured-courses-section";
+import { ChaptersSection } from "@/components/home/chapters-section";
 import { StartupTeaser } from "@/components/home/startup-teaser";
-import { ServicesPreview } from "@/components/home/services-preview";
-import { StatsSection } from "@/components/home/stats-section";
-import { CTASection } from "@/components/home/cta-section";
+import { CtaBand } from "@/components/shared/cta-band";
 
 // Reads the database, which is not available while building.
 export const dynamic = "force-dynamic";
@@ -18,13 +17,17 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
-        <PartnerLogos />
-        <ThreePillarsSection />
+        <PathwaysSection />
         <FeaturedCoursesSection />
+        <ChaptersSection />
+        <PartnerLogos />
         <StartupTeaser />
-        <ServicesPreview />
-        <StatsSection />
-        <CTASection />
+        <CtaBand
+          title="Not sure where to begin?"
+          description="Tell us what you study or do now, and we will suggest a first step."
+          href="/contact"
+          label="Talk to us"
+        />
       </main>
       <Footer />
     </>

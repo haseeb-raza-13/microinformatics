@@ -8,8 +8,8 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-sm",
-      hover && "transition-all duration-300 hover:border-[#D44500]/50 hover:shadow-[0_8px_40px_rgba(212,69,0,0.12)] hover:-translate-y-1",
+      "rounded-3xl border border-line bg-white text-ink shadow-sm",
+      hover && "transition-all duration-300 hover:border-primary/50 hover:shadow-[0_8px_40px_rgba(212,69,0,0.12)] hover:-translate-y-1",
       className
     )}
     {...props}
@@ -27,11 +27,11 @@ CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<
   HTMLParagraphElement,
-  React.HTMLAttributes<HTMLHeadingElement>
->(({ className, ...props }, ref) => (
-  <h3
+  React.HTMLAttributes<HTMLHeadingElement> & { as?: "h1" | "h2" | "h3" }
+>(({ className, as: Heading = "h3", ...props }, ref) => (
+  <Heading
     ref={ref}
-    className={cn("text-xl font-bold leading-tight text-[#0f172a]", className)}
+    className={cn("text-xl font-bold leading-tight text-ink", className)}
     {...props}
   />
 ));
@@ -41,7 +41,7 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm text-[#64748b] leading-relaxed", className)} {...props} />
+  <p ref={ref} className={cn("text-base text-muted leading-relaxed", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 

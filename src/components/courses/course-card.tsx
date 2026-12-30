@@ -38,19 +38,19 @@ const categoryVariants: Record<string, "data_science" | "ai" | "bioinformatics" 
 export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link href={`/courses/${course.slug}`} className="group block">
-      <div className="rounded-xl border border-[#e2e8f0] bg-white overflow-hidden transition-all duration-300 group-hover:border-[#D44500]/40 group-hover:shadow-md group-hover:-translate-y-1">
+      <div className="rounded-3xl border border-line bg-white overflow-hidden transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-md group-hover:-translate-y-1">
         {/* Thumbnail */}
-        <div className="relative aspect-video bg-[#f8fafc] overflow-hidden">
+        <div className="relative aspect-video bg-paper overflow-hidden">
           {course.thumbnailUrl ? (
             <Image src={course.thumbnailUrl} alt={course.title} fill className="object-cover" />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#f1f5f9] to-[#f8fafc]">
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-sand to-paper">
               <BookOpen className="w-12 h-12 text-[#cbd5e1]" />
             </div>
           )}
           {/* Price badge */}
           <div className="absolute top-3 right-3">
-            <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${course.price === 0 ? "bg-[#10b981]/20 text-[#059669] border border-[#10b981]/30" : "bg-white/90 text-[#0f172a] border border-[#cbd5e1]"}`}>
+            <span className={`px-2.5 py-1 rounded-lg text-sm font-bold ${course.price === 0 ? "bg-[#10b981]/20 text-[#059669] border border-[#10b981]/30" : "bg-white/90 text-ink border border-[#cbd5e1]"}`}>
               {formatCurrency(course.price, course.currency)}
             </span>
           </div>
@@ -69,18 +69,18 @@ export function CourseCard({ course }: CourseCardProps) {
           </div>
 
           {/* Title */}
-          <h3 className="font-bold text-[#0f172a] text-base leading-snug mb-2 line-clamp-2 group-hover:text-[#D44500] transition-colors">
+          <h3 className="font-bold text-ink text-base leading-snug mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {course.title}
           </h3>
 
           {/* Description */}
-          <p className="text-sm text-[#64748b] line-clamp-2 mb-4 leading-relaxed">
+          <p className="text-base text-muted line-clamp-2 mb-4 leading-relaxed">
             {course.description}
           </p>
 
           {/* Instructor */}
-          <div className="flex items-center justify-between text-xs text-[#94a3b8] pt-3 border-t border-[#e2e8f0]">
-            <span className="text-[#64748b]">{course.instructor.name}</span>
+          <div className="flex items-center justify-between text-sm text-muted pt-3 border-t border-line">
+            <span className="text-muted">{course.instructor.name}</span>
             <div className="flex items-center gap-3">
               {course.durationHours && (
                 <span className="flex items-center gap-1">

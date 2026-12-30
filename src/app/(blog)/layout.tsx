@@ -5,7 +5,7 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Navbar />
-      <main className="pt-16">{children}</main>
+      <main className="pt-18">{children}</main>
       <Footer />
     </>
   );

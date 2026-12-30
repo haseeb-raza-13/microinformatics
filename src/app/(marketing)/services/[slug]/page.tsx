@@ -23,10 +23,10 @@ const categoryLabels: Record<string, string> = {
 };
 
 const categoryColors: Record<string, string> = {
-  AI_AUTOMATION: "#7c3aed",
+  AI_AUTOMATION: "#B83C00",
   WEB_DEVELOPMENT: "#D44500",
-  APP_DEVELOPMENT: "#F07000",
-  CONSULTING: "#f59e0b",
+  APP_DEVELOPMENT: "#D44500",
+  CONSULTING: "#A15C00",
   OTHER: "#6b7280",
 };
 
@@ -52,39 +52,39 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const categoryLabel = categoryLabels[service.category] ?? "Service";
 
   return (
-    <div className="min-h-screen bg-[#0a0f1e]">
+    <div className="min-h-screen bg-paper">
       <div className="container-narrow py-12">
-        <Link href="/services" className="inline-flex items-center gap-2 text-sm text-[#D44500] hover:text-[#60a5fa] mb-8">
+        <Link href="/services" className="inline-flex items-center gap-2 text-base text-primary hover:text-primary-hover mb-8">
           <ArrowLeft className="w-4 h-4" /> All Services
         </Link>
 
         {/* Header */}
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-14 h-14 rounded-xl flex items-center justify-center"
+            <div className="w-14 h-14 rounded-3xl flex items-center justify-center"
               style={{ background: `${color}15`, border: `1px solid ${color}30` }}>
               <Icon className="w-7 h-7" style={{ color }} />
             </div>
-            <span className="text-sm font-medium px-3 py-1 rounded-full"
+            <span className="text-base font-medium px-4 min-h-10 rounded-full"
               style={{ background: `${color}15`, color }}>
               {categoryLabel}
             </span>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-4">{service.title}</h1>
-          <p className="text-lg text-[#9ca3af]">{service.description}</p>
+          <h1 className="text-4xl font-bold text-ink mb-4">{service.title}</h1>
+          <p className="text-lg text-muted">{service.description}</p>
         </div>
 
         {/* Long description */}
         {service.longDescription && (
-          <div className="rounded-xl border border-[#1f2937] bg-[#111827] p-8 mb-10">
-            <div className="prose-dark" dangerouslySetInnerHTML={{ __html: service.longDescription }} />
+          <div className="rounded-3xl border border-line bg-white p-8 mb-10">
+            <div className="prose-content" dangerouslySetInnerHTML={{ __html: service.longDescription }} />
           </div>
         )}
 
         {/* What's included (placeholder bullets when no longDescription) */}
         {!service.longDescription && (
-          <div className="rounded-xl border border-[#1f2937] bg-[#111827] p-8 mb-10">
-            <h2 className="text-lg font-bold text-white mb-5">What&apos;s Included</h2>
+          <div className="rounded-3xl border border-line bg-white p-8 mb-10">
+            <h2 className="text-lg font-bold text-ink mb-5">What&apos;s Included</h2>
             <div className="space-y-3">
               {[
                 "Requirements discovery and project scoping",
@@ -94,7 +94,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 "Handover documentation and training",
                 "Post-launch support period",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-sm text-[#d1d5db]">
+                <div key={item} className="flex items-center gap-3 text-base text-body">
                   <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color }} />
                   {item}
                 </div>
@@ -104,16 +104,16 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         )}
 
         {/* CTA */}
-        <div className="rounded-2xl p-8 text-center mb-10"
-          style={{ background: `linear-gradient(135deg, ${color}10, #F0700010)`, border: `1px solid ${color}25` }}>
-          <h2 className="text-2xl font-bold text-white mb-3">Ready to Get Started?</h2>
-          <p className="text-[#9ca3af] mb-6">
+        <div className="rounded-3xl p-8 text-center mb-10"
+          style={{ background: `linear-gradient(135deg, ${color}10, #E8C01018)`, border: `1px solid ${color}25` }}>
+          <h2 className="text-2xl font-bold text-ink mb-3">Ready to Get Started?</h2>
+          <p className="text-muted mb-6">
             Tell us about your project and we&apos;ll send you a custom proposal within 48 hours.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl text-white font-semibold hover:opacity-90 transition-opacity"
-            style={{ background: `linear-gradient(135deg, ${color}, #F07000)` }}
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-primary-hover transition-colors"
+            
           >
             Request a Proposal <ArrowRight className="w-4 h-4" />
           </Link>
@@ -122,22 +122,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         {/* Related services */}
         {related.length > 0 && (
           <div>
-            <h2 className="text-xl font-bold text-white mb-4">Other Services</h2>
+            <h2 className="text-xl font-bold text-ink mb-4">Other Services</h2>
             <div className="grid sm:grid-cols-3 gap-4">
               {related.map((s) => {
                 const RelIcon = categoryIcons[s.category] ?? Layers;
                 const relColor = categoryColors[s.category] ?? "#6b7280";
                 return (
                   <Link key={s.id} href={`/services/${s.slug}`} className="group block">
-                    <div className="rounded-xl border border-[#1f2937] bg-[#111827] p-4 hover:border-[#D44500]/30 transition-all">
+                    <div className="rounded-3xl border border-line bg-white p-4 hover:border-primary/30 transition-all">
                       <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-3"
                         style={{ background: `${relColor}15`, border: `1px solid ${relColor}25` }}>
                         <RelIcon className="w-4 h-4" style={{ color: relColor }} />
                       </div>
-                      <h3 className="font-semibold text-white text-sm group-hover:text-[#60a5fa] transition-colors">
+                      <h3 className="font-semibold text-ink text-base group-hover:text-primary-hover transition-colors">
                         {s.title}
                       </h3>
-                      <p className="text-xs text-[#6b7280] mt-1 line-clamp-2">{s.description}</p>
+                      <p className="text-sm text-muted mt-1 line-clamp-2">{s.description}</p>
                     </div>
                   </Link>
                 );

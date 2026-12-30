@@ -55,9 +55,9 @@ function LoginForm() {
   };
 
   return (
-    <Card className="border-[#e2e8f0] shadow-2xl">
+    <Card className="border-line shadow-none">
       <CardHeader className="text-center pb-4">
-        <CardTitle className="text-2xl">Welcome back</CardTitle>
+        <CardTitle as="h1" className="text-2xl">Welcome back</CardTitle>
         <CardDescription>Sign in to your Microinformatics account</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -73,10 +73,10 @@ function LoginForm() {
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#e2e8f0]" />
+            <div className="w-full border-t border-line" />
           </div>
-          <div className="relative flex justify-center text-xs">
-            <span className="bg-white px-3 text-[#94a3b8]">or continue with email</span>
+          <div className="relative flex justify-center text-sm">
+            <span className="bg-white px-3 text-muted">or continue with email</span>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ function LoginForm() {
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <Input
                 id="email"
                 type="email"
@@ -94,18 +94,18 @@ function LoginForm() {
                 {...register("email")}
               />
             </div>
-            {errors.email && <p className="text-xs text-[#ef4444]">{errors.email.message}</p>}
+            {errors.email && <p className="text-sm text-[#ef4444]">{errors.email.message}</p>}
           </div>
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" className="text-xs text-[#D44500] hover:underline">
+              <Link href="/forgot-password" className="text-sm text-primary hover:underline">
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <Input
                 id="password"
                 type={showPass ? "text" : "password"}
@@ -117,22 +117,22 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPass(!showPass)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#0f172a]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
               >
                 {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            {errors.password && <p className="text-xs text-[#ef4444]">{errors.password.message}</p>}
+            {errors.password && <p className="text-sm text-[#ef4444]">{errors.password.message}</p>}
           </div>
 
           <Button type="submit" variant="gradient" className="w-full" disabled={loading}>
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? "Signing in..." : "Sign in"}
           </Button>
         </form>
 
-        <p className="text-center text-sm text-[#64748b]">
+        <p className="text-center text-base text-muted">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-[#D44500] hover:underline font-medium">
+          <Link href="/register" className="text-primary hover:underline font-medium">
             Create one
           </Link>
         </p>

@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Nunito, Quicksand } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/constants/site";
 
-const inter = Inter({
+const nunito = Nunito({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-nunito",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const quicksand = Quicksand({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-quicksand",
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: "Microinformatics | Biotechnology, bioinformatics and AI training",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -48,7 +49,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    creator: "@microinformatics",
   },
   robots: {
     index: true,
@@ -71,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
+      className={`${nunito.variable} ${quicksand.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">

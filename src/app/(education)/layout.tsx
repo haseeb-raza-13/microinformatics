@@ -5,7 +5,7 @@ export default function EducationLayout({ children }: { children: React.ReactNod
   return (
     <>
       <Navbar />
-      <main className="pt-16">{children}</main>
+      <main className="pt-18">{children}</main>
       <Footer />
     </>
   );

@@ -1,177 +1,57 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, ArrowRight, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { footerNav } from "@/constants/navigation";
 import { siteConfig } from "@/constants/site";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-[#f8fafc] border-t border-[#e2e8f0]">
-      {/* CTA Strip */}
-      <div className="border-b border-[#e2e8f0]">
-        <div className="container-wide py-12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="text-2xl font-bold text-[#0f172a] mb-1">
-              Ready to start learning?
-            </h3>
-            <p className="text-[#64748b]">
-              Join thousands of students advancing in Data Science & Bioinformatics.
-            </p>
-          </div>
-          <Link
-            href="/courses"
-            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D44500] to-[#F5B800] text-white font-semibold hover:opacity-90 transition-opacity shrink-0"
-          >
-            Browse Courses <ArrowRight className="w-4 h-4" />
+    <footer className="bg-ink text-white">
+      <div className="container-wide py-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.5fr]">
+        <div>
+          <Link href="/" className="inline-block rounded-3xl bg-white px-5 py-3">
+            <Image src="/micro-final.png" alt="Microinformatics home" width={461} height={158} className="h-14 w-auto" />
           </Link>
+          <p className="mt-5 max-w-xs text-white/75">{siteConfig.description}</p>
+        </div>
+
+        {footerNav.map((group) => (
+          <nav key={group.title} aria-label={group.title}>
+            <h2 className="text-lg">{group.title}</h2>
+            <ul className="mt-3">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="inline-block py-1.5 text-white/75 hover:text-white hover:underline underline-offset-4">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+
+        <div>
+          <h2 className="text-lg">Head office</h2>
+          <ul className="mt-3 space-y-3 text-white/75">
+            <li className="flex gap-3"><MapPin className="w-5 h-5 mt-0.5 shrink-0 text-gold" />{siteConfig.address}</li>
+            <li className="flex gap-3"><Phone className="w-5 h-5 mt-0.5 shrink-0 text-gold" /><a href={siteConfig.phoneHref} className="hover:text-white">{siteConfig.phone}</a></li>
+            <li className="flex gap-3"><Mail className="w-5 h-5 mt-0.5 shrink-0 text-gold" /><a href={`mailto:${siteConfig.email}`} className="hover:text-white break-all">{siteConfig.email}</a></li>
+          </ul>
+          {siteConfig.socials.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-4">
+              {siteConfig.socials.map((s) => (
+                <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a></li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
-
-      {/* Main Footer */}
-      <div className="container-wide py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center mb-4">
-              <Image
-                src="/micro-final.png"
-                alt="Microinformatics"
-                width={200}
-                height={54}
-                className="h-11 w-auto rounded-xl px-3 py-1"
-              />
-            </Link>
-            <p className="text-[#64748b] text-sm leading-relaxed mb-6 max-w-xs">
-              Advancing data science, AI & bioinformatics through education,
-              research, and innovative solutions.
-            </p>
-
-            {/* Incubation Badges */}
-            <div className="space-y-2 mb-6">
-              <p className="text-xs text-[#94a3b8] font-medium uppercase tracking-wider">
-                Incubated At
-              </p>
-              {siteConfig.incubators.map((inc) => (
-                <div
-                  key={inc.short}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#e2e8f0] mr-2"
-                >
-                  <div className="w-2 h-2 rounded-full bg-gradient-to-r from-[#D44500] to-[#F5B800]" />
-                  <span className="text-xs text-[#64748b] font-medium">{inc.short}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Socials */}
-            <div className="flex items-center gap-3">
-              {[
-                { label: "LinkedIn", href: siteConfig.socials.linkedin, abbr: "in" },
-                { label: "Twitter", href: siteConfig.socials.twitter, abbr: "X" },
-                { label: "GitHub", href: siteConfig.socials.github, abbr: "gh" },
-                { label: "YouTube", href: siteConfig.socials.youtube, abbr: "▶" },
-              ].map(({ label, href, abbr }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-9 h-9 rounded-lg bg-white border border-[#e2e8f0] flex items-center justify-center text-[#64748b] hover:text-[#0f172a] hover:border-[#cbd5e1] transition-all text-xs font-bold"
-                >
-                  {abbr}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Education Links */}
-          <div>
-            <h4 className="text-[#0f172a] font-semibold mb-4 text-sm">Education</h4>
-            <ul className="space-y-2.5">
-              {footerNav.education.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-[#64748b] hover:text-[#F07000] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h4 className="text-[#0f172a] font-semibold mb-4 text-sm">Company</h4>
-            <ul className="space-y-2.5">
-              {footerNav.company.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-[#64748b] hover:text-[#F07000] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services + Contact */}
-          <div>
-            <h4 className="text-[#0f172a] font-semibold mb-4 text-sm">Services</h4>
-            <ul className="space-y-2.5 mb-6">
-              {footerNav.services.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-[#64748b] hover:text-[#F07000] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <h4 className="text-[#0f172a] font-semibold mb-3 text-sm">Contact</h4>
-            <ul className="space-y-2">
-              <li className="flex items-start gap-2 text-sm text-[#64748b]">
-                <Mail className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#D44500]" />
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-[#0f172a] transition-colors">
-                  {siteConfig.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-[#64748b]">
-                <Phone className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#D44500]" />
-                <a href={siteConfig.phoneHref} className="hover:text-[#0f172a] transition-colors">
-                  {siteConfig.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-[#64748b]">
-                <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#D44500]" />
-                <span>{siteConfig.address}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-[#e2e8f0]">
-        <div className="container-wide py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-[#94a3b8]">
-            © {year} Microinformatics. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="text-xs text-[#94a3b8] hover:text-[#64748b] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="text-xs text-[#94a3b8] hover:text-[#64748b] transition-colors">
-              Terms of Service
-            </Link>
+      <div className="border-t border-white/15">
+        <div className="container-wide py-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-sm text-white/70">
+          <p>© {new Date().getFullYear()} {siteConfig.legalName}</p>
+          <div className="flex gap-6">
+            <Link href="/privacy" className="py-1 hover:text-white">Privacy</Link>
+            <Link href="/terms" className="py-1 hover:text-white">Terms</Link>
           </div>
         </div>
       </div>

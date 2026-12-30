@@ -1,93 +1,58 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeader } from "@/components/shared/section-header";
-import { CheckCircle2, Target, Eye, Heart } from "lucide-react";
+import { CtaBand } from "@/components/shared/cta-band";
+import { siteConfig } from "@/constants/site";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "Learn about Microinformatics — our mission, vision, and story.",
+  title: "About us",
+  description: "The story and mission of Microinformatics (Pvt.) Limited.",
 };
 
-const values = [
-  { icon: Target, title: "Mission-Driven", description: "We advance human health and knowledge through the intersection of data science, AI, and biological research." },
-  { icon: Eye, title: "Vision", description: "A world where intelligent software and genomic science work hand-in-hand to solve global health challenges." },
-  { icon: Heart, title: "Student-First", description: "Every course, workshop, and bootcamp is designed with the learner's growth and career in mind." },
-];
-
 const milestones = [
-  { year: "2024", event: "Microinformatics founded; first cohorts in bioinformatics, AI and data science" },
-  { year: "2025", event: "Year-long internship programme launched" },
-  { year: "2025", event: "Smart Summer Internship for MLOps with London AI Academy" },
-  { year: "2025", event: "Next-Generation Sequencing Technologies course launched" },
-  { year: "2025", event: "SepDX sepsis diagnostics research project spun off" },
+  { year: "2024", events: ["Microinformatics founded, with first cohorts in bioinformatics, AI and data science"] },
+  { year: "2025", events: ["Annual Internship started", "Summer MLOps Internship with London AI Academy", "Next-Generation Sequencing Technologies course launched", "SepDX diagnostics research spun off"] },
+  { year: "2026", events: ["Featured at the National Incubation Center Festival of Art", "Featured and supported by Fauji Fertilizer Company", "Incubated at Beaconhouse International College"] },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        badge="About Us"
-        title="Advancing Science Through"
-        titleHighlight="Data & AI"
-        description="Microinformatics sits at the intersection of education, biotechnology, and intelligent software. We train the next generation of data scientists and bioinformaticians while building life-saving diagnostic technology."
-      />
-
-      <section className="py-20 bg-[#f8fafc]">
-        <div className="container-wide">
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <div>
-              <SectionHeader
-                badge="Our Story"
-                title="Born from a"
-                titleHighlight="Passion for Science"
-                description="Microinformatics was founded with a clear belief: the convergence of genomics, artificial intelligence, and computer science will define the next era of medicine and research."
-              />
-              <div className="space-y-3">
-                {[
-                  "500+ students trained across Pakistan",
-                  "Courses in Data Science, AI, Bioinformatics & Research",
-                  "Incubated at NIC Faisalabad & BIC",
-                  "Pioneering NGS-based sepsis diagnostics",
-                  "Building AI automation & software services",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm text-[#334155]">
-                    <CheckCircle2 className="w-4 h-4 text-[#F07000] shrink-0" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Milestone timeline */}
-            <div className="space-y-4">
-              {milestones.map(({ year, event }, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <div className="shrink-0 text-right">
-                    <span className="text-sm font-bold text-[#D44500]">{year}</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1.5 w-2 h-2 rounded-full bg-gradient-to-r from-[#D44500] to-[#F07000] shrink-0" />
-                    <p className="text-sm text-[#334155]">{event}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+      <PageHero title="We teach biology and AI together" description="Most courses teach one or the other. The most interesting problems need both." />
+      <section className="bg-white">
+        <div className="container-wide py-20 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl">Why we started</h2>
+            <p className="mt-5 text-lg text-body max-w-xl">
+              Microinformatics began in 2024 to make good bioinformatics and data science education
+              reachable for students in Pakistan and beyond. We teach online and on-site, and
+              students learn by working on projects.
+            </p>
+            <p className="mt-4 text-lg text-body max-w-xl">
+              We are now {siteConfig.legalName}, with a head office in Faisalabad and chapters in
+              {" "}{siteConfig.chapters.slice(1, -1).join(", ")} and {siteConfig.chapters.at(-1)}.
+            </p>
           </div>
-
-          {/* Values */}
-          <div className="grid md:grid-cols-3 gap-6">
-            {values.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="rounded-xl border border-[#e2e8f0] bg-white p-6 shadow-sm">
-                <div className="w-12 h-12 rounded-xl bg-[#D44500]/10 border border-[#D44500]/20 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-[#D44500]" />
-                </div>
-                <h3 className="font-bold text-[#0f172a] mb-2">{title}</h3>
-                <p className="text-sm text-[#64748b] leading-relaxed">{description}</p>
-              </div>
-            ))}
+          <div className="rounded-[2.5rem] bg-gold p-10">
+            <p className="font-display font-bold text-7xl">{siteConfig.studentsTrained}+</p>
+            <p className="mt-2 text-xl">students trained so far</p>
           </div>
         </div>
       </section>
+      <section className="bg-ink text-white">
+        <div className="container-wide py-20">
+          <SectionHeader title="How we got here" />
+          <ol className="grid gap-10 md:grid-cols-3">
+            {milestones.map((m) => (
+              <li key={m.year} className="border-t-4 border-ember pt-5">
+                <h3 className="text-4xl text-gold">{m.year}</h3>
+                <ul className="mt-4 space-y-3 text-lg text-white/85">{m.events.map((e) => <li key={e}>{e}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <CtaBand title="Meet the people behind it" description="A small team of scientists, engineers and educators." href="/team" label="Our team" />
     </>
   );
 }

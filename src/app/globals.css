@@ -2,40 +2,47 @@
 
 /* ─── Design System via CSS Theme ────────────────────────────── */
 @theme {
-  /* Brand Colors */
-  --color-navy: #ffffff;
-  --color-navy-light: #f8fafc;
-  --color-navy-border: #e2e8f0;
-  --color-primary: #D44500;
+  /* Brand colours, taken from the logo */
+  --color-primary: #D44500;        /* buttons and links: 4.5:1 with white */
   --color-primary-hover: #B83C00;
-  --color-accent: #F5B800;
-  --color-accent-hover: #E0A600;
-
-  /* Text */
-  --color-text-primary: #0f172a;
-  --color-text-muted: #64748b;
-  --color-text-subtle: #94a3b8;
-
-  /* Surfaces */
-  --color-surface: #ffffff;
-  --color-surface-hover: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-border-light: #cbd5e1;
+  --color-ember: #E06000;          /* graphics and large headings only */
+  --color-gold: #E8C010;           /* accents, never text on white */
+  --color-ink: #14110F;
+  --color-body: #3D352F;
+  --color-muted: #655A51;
+  --color-paper: #FFFBF7;
+  --color-sand: #FCEFE3;
+  --color-line: #EFE0D3;
+  --color-control: #8F7E71;        /* form and button outlines: 3:1 on white */
 
   /* Status */
   --color-success: #10b981;
   --color-warning: #f59e0b;
-  --color-error: #ef4444;
+  --color-error: #dc2626;
 
-  /* Fonts */
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
+  /* Rounded typefaces */
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-quicksand), ui-rounded, system-ui, sans-serif;
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility container-narrow {
+  width: 100%;
+  max-width: 50rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 /* ─── Base ────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #FFFBF7;
+  --foreground: #14110F;
 }
 
 * {
@@ -43,67 +50,41 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter, system-ui, sans-serif);
+  font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-space-grotesk, system-ui, sans-serif);
+  font-family: var(--font-quicksand), ui-rounded, system-ui, sans-serif;
   font-weight: 700;
-  line-height: 1.2;
-  color: #0f172a;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 /* ─── Utility Classes ─────────────────────────────────────────── */
-.gradient-text {
-  background: linear-gradient(135deg, #D44500, #F5B800);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 0.75rem;
-}
-
-.glow-primary {
-  box-shadow: 0 0 30px rgba(212, 69, 0, 0.2);
-}
-
-.glow-accent {
-  box-shadow: 0 0 30px rgba(245, 184, 0, 0.2);
-}
-
-/* Keep legacy names as aliases */
-.glow-blue { box-shadow: 0 0 30px rgba(212, 69, 0, 0.2); }
-.glow-teal { box-shadow: 0 0 30px rgba(245, 184, 0, 0.2); }
-
-/* ─── Scrollbar ───────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #f8fafc; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #D44500; }
+.gradient-text { color: #D44500; }
 
 /* ─── Focus ───────────────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid #D44500;
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 ::selection {
   background: rgba(212, 69, 0, 0.15);
-  color: #0f172a;
+  color: #14110F;
 }
 
 /* ─── Animations ──────────────────────────────────────────────── */
@@ -122,34 +103,64 @@ h1, h2, h3, h4, h5, h6 {
   100% { background-position: 200% 0; }
 }
 
+/* Eases sections in as they scroll into view. Browsers without support, and
+   people who prefer less motion, simply see the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fadeInUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes chapterPulse {
+  0%, 60% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.chapter-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chapterPulse 2.4s ease-out infinite;
+}
+
 .animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
 .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
 
 .skeleton {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background: linear-gradient(90deg, #FCEFE3 25%, #EFE0D3 50%, #FCEFE3 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 0.375rem;
 }
 
 /* ─── Prose (Blog / Lesson Content) ──────────────────────────── */
-.prose-content { color: #0f172a; }
+.prose-content { color: #14110F; }
 .prose-content h1, .prose-content h2, .prose-content h3, .prose-content h4 {
-  color: #0f172a; margin-top: 2rem; margin-bottom: 0.75rem;
+  color: #14110F; margin-top: 2rem; margin-bottom: 0.75rem;
 }
-.prose-content p { color: #334155; line-height: 1.8; margin-bottom: 1.25rem; }
+.prose-content p { color: #3D352F; line-height: 1.8; margin-bottom: 1.25rem; }
 .prose-content a { color: #D44500; text-decoration: underline; }
 .prose-content code {
-  background: #f1f5f9; padding: 0.2em 0.4em; border-radius: 4px;
+  background: #FCEFE3; padding: 0.2em 0.4em; border-radius: 4px;
   font-size: 0.875em; color: #D44500;
 }
 .prose-content pre {
-  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.5rem;
+  background: #FFFBF7; border: 1px solid #EFE0D3; border-radius: 0.5rem;
   padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0;
 }
 .prose-content blockquote {
   border-left: 3px solid #D44500; padding-left: 1rem;
-  margin-left: 0; color: #64748b; font-style: italic;
+  margin-left: 0; color: #655A51; font-style: italic;
 }
 .prose-content ul, .prose-content ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
-.prose-content li { margin-bottom: 0.5rem; color: #334155; }
+.prose-content li { margin-bottom: 0.5rem; color: #3D352F; }

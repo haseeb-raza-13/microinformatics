@@ -30,7 +30,7 @@ export function CourseFilters({ activeCategory, activeLevel, search, total }: Co
     <div className="space-y-4">
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
         <input
           type="text"
           placeholder="Search courses..."
@@ -39,7 +39,7 @@ export function CourseFilters({ activeCategory, activeLevel, search, total }: Co
             const val = e.target.value;
             if (val.length === 0 || val.length >= 3) updateFilter("search", val || null);
           }}
-          className="w-full pl-9 pr-4 h-10 rounded-lg border border-[#e2e8f0] bg-white text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#D44500] focus:border-transparent"
+          className="w-full pl-9 pr-4 h-12 rounded-full border border-line bg-white text-base text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
         />
       </div>
 
@@ -48,24 +48,24 @@ export function CourseFilters({ activeCategory, activeLevel, search, total }: Co
         <button
           onClick={() => updateFilter("category", null)}
           className={cn(
-            "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+            "px-5 min-h-11 rounded-full text-base font-medium transition-colors",
             !activeCategory
-              ? "bg-[#D44500] text-white"
-              : "bg-white border border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a] hover:border-[#cbd5e1]"
+              ? "bg-primary text-white"
+              : "bg-white border border-line text-muted hover:text-ink hover:border-[#cbd5e1]"
           )}
         >
           All Courses
-          {!activeCategory && <span className="ml-2 text-xs opacity-70">({total})</span>}
+          {!activeCategory && <span className="ml-2 text-sm opacity-70">({total})</span>}
         </button>
         {COURSE_CATEGORIES.map((cat) => (
           <button
             key={cat.value}
             onClick={() => updateFilter("category", activeCategory === cat.value ? null : cat.value)}
             className={cn(
-              "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+              "px-5 min-h-11 rounded-full text-base font-medium transition-colors",
               activeCategory === cat.value
-                ? "bg-[#D44500] text-white"
-                : "bg-white border border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a] hover:border-[#cbd5e1]"
+                ? "bg-primary text-white"
+                : "bg-white border border-line text-muted hover:text-ink hover:border-[#cbd5e1]"
             )}
           >
             {cat.label}
@@ -80,10 +80,10 @@ export function CourseFilters({ activeCategory, activeLevel, search, total }: Co
             key={lev.value}
             onClick={() => updateFilter("level", activeLevel === lev.value ? null : lev.value)}
             className={cn(
-              "px-3 py-1 rounded-full text-xs font-medium border transition-colors",
+              "px-4 min-h-10 rounded-full text-sm font-medium border transition-colors",
               activeLevel === lev.value
-                ? "bg-[#F07000]/20 text-[#F07000] border-[#F07000]/30"
-                : "border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a] hover:border-[#cbd5e1]"
+                ? "bg-ember/20 text-primary border-ember/30"
+                : "border-line text-muted hover:text-ink hover:border-[#cbd5e1]"
             )}
           >
             {lev.label}
@@ -93,13 +93,13 @@ export function CourseFilters({ activeCategory, activeLevel, search, total }: Co
         {hasFilters && (
           <button
             onClick={() => router.push("/courses")}
-            className="flex items-center gap-1 px-3 py-1 rounded-full text-xs text-[#ef4444] border border-[#ef4444]/30 hover:bg-[#ef4444]/10 transition-colors"
+            className="flex items-center gap-1 px-4 min-h-10 rounded-full text-sm text-[#ef4444] border border-[#ef4444]/30 hover:bg-[#ef4444]/10 transition-colors"
           >
             <X className="w-3 h-3" /> Clear filters
           </button>
         )}
 
-        <span className="ml-auto text-sm text-[#64748b]">{total} courses</span>
+        <span className="ml-auto text-base text-muted">{total} courses</span>
       </div>
     </div>
   );

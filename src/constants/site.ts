@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Microinformatics",
   description:
-    "Advancing Data Science, AI & Bioinformatics through education, research, and innovation.",
+    "Courses, internships and events in biotechnology, bioinformatics and AI, from Pakistan to the world.",
   url: process.env.NEXT_PUBLIC_APP_URL ?? "https://microinformatics.org",
   domain: "microinformatics.org",
   email: "hr@microinformatics.org",
@@ -11,12 +11,14 @@ export const siteConfig = {
   studentsTrained: 500,
   chapters: ["Faisalabad", "Lahore", "Islamabad", "Karachi"],
   address: "Amin Town, West Canal Road, Faisalabad, Pakistan",
-  socials: {
-    linkedin: "https://linkedin.com/company/microinformatics",
-    twitter: "https://twitter.com/microinformatics",
-    github: "https://github.com/microinformatics",
-    youtube: "https://youtube.com/@microinformatics",
-  },
+  // Add only accounts the company has confirmed; the footer shows what is here.
+  socials: [] as { label: string; href: string }[],
+  leadership: [
+    { name: "Haseeb Raza", role: "Chief Executive Officer" },
+    { name: "Muhammad Subhan", role: "Director Human Resource" },
+    { name: "Dr. Saeed Anwar", role: "Director" },
+    { name: "Muhammad Rizwan Haider", role: "Director" },
+  ],
   incubators: [
     {
       name: "National Incubation Center Faisalabad",

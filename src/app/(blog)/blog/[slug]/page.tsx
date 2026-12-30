@@ -36,27 +36,27 @@ export default async function BlogPostPage({ params }: PageProps) {
   });
 
   return (
-    <div className="min-h-screen bg-[#0a0f1e]">
+    <div className="min-h-screen bg-paper">
       {/* Cover image */}
       {post.coverImageUrl && (
         <div className="relative h-72 md:h-96 w-full">
           <Image src={post.coverImageUrl} alt={post.title} fill className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-paper via-transparent to-transparent" />
         </div>
       )}
 
       <div className="container-narrow py-12">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-[#D44500] hover:text-[#60a5fa] mb-8">
+        <Link href="/blog" className="inline-flex items-center gap-2 text-base text-primary hover:text-primary-hover mb-8">
           <ArrowLeft className="w-4 h-4" /> Back to Blog
         </Link>
 
         {/* Header */}
         <div className="mb-8">
           {post.category && (
-            <span className="text-sm text-[#F07000] font-medium">{post.category}</span>
+            <span className="text-base text-primary font-medium">{post.category}</span>
           )}
-          <h1 className="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">{post.title}</h1>
-          <p className="text-lg text-[#9ca3af] mb-6">{post.excerpt}</p>
+          <h1 className="text-3xl md:text-4xl font-bold text-ink mt-2 mb-4">{post.title}</h1>
+          <p className="text-lg text-muted mb-6">{post.excerpt}</p>
 
           <div className="flex items-center gap-4">
             <Avatar className="w-10 h-10">
@@ -64,8 +64,8 @@ export default async function BlogPostPage({ params }: PageProps) {
               <AvatarFallback>{getInitials(post.author.name)}</AvatarFallback>
             </Avatar>
             <div>
-              <p className="text-sm font-medium text-white">{post.author.name}</p>
-              <div className="flex items-center gap-3 text-xs text-[#6b7280]">
+              <p className="text-base font-medium text-ink">{post.author.name}</p>
+              <div className="flex items-center gap-3 text-sm text-muted">
                 {post.publishedAt && <span>{formatDate(post.publishedAt)}</span>}
                 <span>·</span>
                 <span className="flex items-center gap-1">
@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {toStringArray(post.tags).length > 0 && (
             <div className="flex flex-wrap gap-2 mt-4">
               {toStringArray(post.tags).map((tag: string) => (
-                <span key={tag} className="px-2.5 py-1 rounded-full text-xs bg-[#111827] text-[#9ca3af] border border-[#1f2937]">
+                <span key={tag} className="px-2.5 py-1 rounded-full text-sm bg-white text-muted border border-line">
                   #{tag}
                 </span>
               ))}
@@ -87,21 +87,21 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Content */}
-        <article className="prose-dark" dangerouslySetInnerHTML={{ __html: post.content }} />
+        <article className="prose-content" dangerouslySetInnerHTML={{ __html: post.content }} />
 
         {/* Related posts */}
         {related.length > 0 && (
-          <div className="mt-16 pt-8 border-t border-[#1f2937]">
-            <h2 className="text-xl font-bold text-white mb-6">Related Articles</h2>
+          <div className="mt-16 pt-8 border-t border-line">
+            <h2 className="text-xl font-bold text-ink mb-6">Related Articles</h2>
             <div className="grid sm:grid-cols-3 gap-4">
               {related.map((p) => (
                 <Link key={p.id} href={`/blog/${p.slug}`} className="group block">
-                  <div className="rounded-xl border border-[#1f2937] bg-[#111827] p-4 hover:border-[#D44500]/40 transition-all">
-                    {p.category && <span className="text-xs text-[#F07000]">{p.category}</span>}
-                    <h3 className="font-semibold text-white text-sm mt-1 group-hover:text-[#60a5fa] transition-colors line-clamp-2">
+                  <div className="rounded-3xl border border-line bg-white p-4 hover:border-primary/40 transition-all">
+                    {p.category && <span className="text-sm text-primary">{p.category}</span>}
+                    <h3 className="font-semibold text-ink text-base mt-1 group-hover:text-primary-hover transition-colors line-clamp-2">
                       {p.title}
                     </h3>
-                    <p className="text-xs text-[#6b7280] mt-2">{p.author.name}</p>
+                    <p className="text-sm text-muted mt-2">{p.author.name}</p>
                   </div>
                 </Link>
               ))}

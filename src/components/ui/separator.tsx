@@ -13,7 +13,7 @@ const Separator = React.forwardRef<
     decorative={decorative}
     orientation={orientation}
     className={cn(
-      "bg-[#e2e8f0]",
+      "bg-line",
       orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
       className
     )}

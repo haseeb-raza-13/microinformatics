@@ -1,57 +1,42 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { SectionHeader } from "@/components/shared/section-header";
+import { publicQuery } from "@/lib/public-query";
 import { CourseCard } from "@/components/courses/course-card";
-
-async function getFeaturedCourses() {
-  return prisma.course.findMany({
-    where: { status: "PUBLISHED", featured: true },
-    take: 6,
-    include: {
-      instructor: { select: { name: true, image: true } },
-      _count: { select: { enrollments: true } },
-    },
-    orderBy: { createdAt: "desc" },
-  });
-}
+import { ProgramList } from "@/components/shared/program-list";
+import { SectionHeader } from "@/components/shared/section-header";
 
 export async function FeaturedCoursesSection() {
-  const courses = await getFeaturedCourses();
-  if (!courses.length) return null;
+  const courses = await publicQuery(() =>
+    prisma.course.findMany({
+      where: { status: "PUBLISHED", featured: true },
+      take: 3,
+      include: {
+        instructor: { select: { name: true, image: true } },
+        _count: { select: { enrollments: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    })
+  );
 
   return (
-    <section className="py-24 bg-white">
-      <div className="container-wide">
-        <div className="flex items-end justify-between mb-12">
-          <SectionHeader
-            badge="Featured Courses"
-            title="Start Learning"
-            titleHighlight="Today"
-            description="Expert-led courses in Data Science, AI, and Bioinformatics"
-          />
-          <Link
-            href="/courses"
-            className="hidden md:flex items-center gap-2 text-sm text-[#D44500] hover:text-[#B83C00] transition-colors font-medium shrink-0 mb-12"
-          >
-            View all courses <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {courses.map((course: (typeof courses)[0]) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
-
-        <div className="text-center mt-10 md:hidden">
-          <Link
-            href="/courses"
-            className="inline-flex items-center gap-2 text-sm text-[#D44500] hover:text-[#B83C00] transition-colors font-medium"
-          >
-            View all courses <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+    <section className="bg-paper">
+      <div className="container-wide py-20 md:py-24">
+        <SectionHeader
+          title="Programmes with real projects"
+          description="Taught online and on-site. Dates are announced for each intake."
+        />
+        <ProgramList />
+        {courses && courses.length > 0 && (
+          <>
+            <div className="mt-20 mb-8 flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="text-3xl">Featured courses</h2>
+              <Link href="/courses" className="font-bold text-primary underline underline-offset-4">View all courses</Link>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {courses.map((course) => <CourseCard key={course.id} course={course} />)}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

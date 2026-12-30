@@ -46,9 +46,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <Card className="border-[#e2e8f0] shadow-2xl">
+    <Card className="border-line shadow-none">
       <CardHeader className="text-center pb-4">
-        <CardTitle className="text-2xl">Create an account</CardTitle>
+        <CardTitle as="h1" className="text-2xl">Create an account</CardTitle>
         <CardDescription>Start your learning journey with Microinformatics</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -58,10 +58,10 @@ export default function RegisterPage() {
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#e2e8f0]" />
+            <div className="w-full border-t border-line" />
           </div>
-          <div className="relative flex justify-center text-xs">
-            <span className="bg-white px-3 text-[#94a3b8]">or register with email</span>
+          <div className="relative flex justify-center text-sm">
+            <span className="bg-white px-3 text-muted">or register with email</span>
           </div>
         </div>
 
@@ -69,25 +69,25 @@ export default function RegisterPage() {
           <div className="space-y-1.5">
             <Label htmlFor="name">Full Name</Label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <Input id="name" placeholder="John Doe" className="pl-9" error={!!errors.name} {...register("name")} />
             </div>
-            {errors.name && <p className="text-xs text-[#ef4444]">{errors.name.message}</p>}
+            {errors.name && <p className="text-sm text-[#ef4444]">{errors.name.message}</p>}
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <Input id="email" type="email" placeholder="you@example.com" className="pl-9" error={!!errors.email} {...register("email")} />
             </div>
-            {errors.email && <p className="text-xs text-[#ef4444]">{errors.email.message}</p>}
+            {errors.email && <p className="text-sm text-[#ef4444]">{errors.email.message}</p>}
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="password">Password</Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <Input
                 id="password"
                 type={showPass ? "text" : "password"}
@@ -96,20 +96,20 @@ export default function RegisterPage() {
                 error={!!errors.password}
                 {...register("password")}
               />
-              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#0f172a]">
+              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink">
                 {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            {errors.password && <p className="text-xs text-[#ef4444]">{errors.password.message}</p>}
+            {errors.password && <p className="text-sm text-[#ef4444]">{errors.password.message}</p>}
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="confirmPassword">Confirm Password</Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <Input id="confirmPassword" type="password" placeholder="Repeat password" className="pl-9" error={!!errors.confirmPassword} {...register("confirmPassword")} />
             </div>
-            {errors.confirmPassword && <p className="text-xs text-[#ef4444]">{errors.confirmPassword.message}</p>}
+            {errors.confirmPassword && <p className="text-sm text-[#ef4444]">{errors.confirmPassword.message}</p>}
           </div>
 
           <Button type="submit" variant="gradient" className="w-full" disabled={loading}>
@@ -117,9 +117,9 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="text-center text-sm text-[#64748b]">
+        <p className="text-center text-base text-muted">
           Already have an account?{" "}
-          <Link href="/login" className="text-[#D44500] hover:underline font-medium">Sign in</Link>
+          <Link href="/login" className="text-primary hover:underline font-medium">Sign in</Link>
         </p>
       </CardContent>
     </Card>

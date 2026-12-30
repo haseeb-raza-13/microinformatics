@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { publicQuery } from "@/lib/public-query";
+import { ProgramList } from "@/components/shared/program-list";
+import { SectionHeader } from "@/components/shared/section-header";
 import { PageHero } from "@/components/shared/page-hero";
 import { CourseCard } from "@/components/courses/course-card";
 import { CourseFilters } from "@/components/courses/course-filters";
@@ -37,7 +40,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
     }),
   };
 
-  const [courses, total] = await Promise.all([
+  const found = await publicQuery(() => Promise.all([
     prisma.course.findMany({
       where,
       skip: (page - 1) * limit,
@@ -49,31 +52,32 @@ export default async function CoursesPage({ searchParams }: PageProps) {
       orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
     }),
     prisma.course.count({ where }),
-  ]);
+  ]));
+  const [courses, total] = found ?? [[], 0];
 
   return (
     <>
       <PageHero
         badge="Our Courses"
-        title="Learn from"
-        titleHighlight="Industry Experts"
-        description="Master Data Science, Artificial Intelligence, Bioinformatics, and Research with hands-on, project-based courses."
+        title="Courses in biology,"
+        titleHighlight="data and AI"
+        description="Start with the basics or go deeper. You learn by working on projects."
       />
 
       <section className="py-12 bg-white min-h-[60vh]">
         <div className="container-wide">
-          <CourseFilters
+          {found && <CourseFilters
             activeCategory={category}
             activeLevel={level}
             search={search}
             total={total}
-          />
+          />}
 
           {courses.length === 0 ? (
             <EmptyState
               icon={BookOpen}
-              title="No courses found"
-              description="Try adjusting your filters or search term."
+              title={found ? "No courses match" : "The course list cannot be loaded right now"}
+              description={found ? "Try another filter or search word." : "Please try again shortly. You can still ask about the programmes below."}
             />
           ) : (
             <>
@@ -86,13 +90,20 @@ export default async function CoursesPage({ searchParams }: PageProps) {
               {/* Pagination */}
               {total > limit && (
                 <div className="flex items-center justify-center gap-2 mt-10">
-                  <span className="text-sm text-[#64748b]">
+                  <span className="text-sm text-muted">
                     Showing {(page - 1) * limit + 1}–{Math.min(page * limit, total)} of {total} courses
                   </span>
                 </div>
               )}
             </>
           )}
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="container-wide py-20">
+          <SectionHeader title="Longer programmes" description="Taught online and on-site. Dates are announced for each intake." />
+          <ProgramList />
         </div>
       </section>
     </>

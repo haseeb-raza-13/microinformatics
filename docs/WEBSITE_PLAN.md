@@ -1,6 +1,6 @@
 # Microinformatics website: build plan
 
-Prepared 30 December 2026. Status: **approved. Stage 0 is done except for creating the GitHub repository and testing against a real MySQL database.**
+Prepared 30 December 2026. Status: **Stage 0 is done except for testing against a real MySQL database. Stage 1 (design and public site) is ready for review.**
 
 ## 1. What we are building
 

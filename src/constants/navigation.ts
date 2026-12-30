@@ -1,68 +1,48 @@
-export const mainNav = [
+export interface NavItem {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+}
+
+export const mainNav: NavItem[] = [
+  { label: "Courses", href: "/courses" },
+  { label: "Internships", href: "/internships" },
+  { label: "Events", href: "/events" },
+  { label: "Chapters", href: "/chapters" },
   {
-    label: "Education",
-    href: "/courses",
-    children: [
-      { label: "All Courses", href: "/courses" },
-      { label: "Data Science", href: "/courses?category=DATA_SCIENCE" },
-      { label: "Artificial Intelligence", href: "/courses?category=AI" },
-      { label: "Bioinformatics", href: "/courses?category=BIOINFORMATICS" },
-      { label: "Research", href: "/courses?category=RESEARCH" },
-    ],
-  },
-  {
-    label: "Startup",
-    href: "/startup",
-  },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "All Services", href: "/services" },
-      { label: "AI Automation", href: "/services/ai-automation" },
-      { label: "Web Development", href: "/services/web-development" },
-      { label: "App Development", href: "/services/app-development" },
-    ],
-  },
-  {
-    label: "Blog",
-    href: "/blog",
-  },
-  {
-    label: "About",
+    label: "Company",
     href: "/about",
     children: [
-      { label: "About Us", href: "/about" },
-      { label: "Our Team", href: "/team" },
+      { label: "About us", href: "/about" },
+      { label: "Our team", href: "/team" },
       { label: "Partners", href: "/partners" },
+      { label: "SepDX research", href: "/startup" },
+      { label: "Services", href: "/services" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+];
+
+export const footerNav = [
+  {
+    title: "Learn",
+    links: [
+      { label: "All courses", href: "/courses" },
+      { label: "Internships", href: "/internships" },
+      { label: "Events", href: "/events" },
+      { label: "Chapters", href: "/chapters" },
     ],
   },
   {
-    label: "Contact",
-    href: "/contact",
+    title: "Company",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Our team", href: "/team" },
+      { label: "Partners", href: "/partners" },
+      { label: "SepDX research", href: "/startup" },
+      { label: "Services", href: "/services" },
+      { label: "Blog", href: "/blog" },
+    ],
   },
 ];
-
-export const footerNav = {
-  education: [
-    { label: "All Courses", href: "/courses" },
-    { label: "Data Science", href: "/courses?category=DATA_SCIENCE" },
-    { label: "Artificial Intelligence", href: "/courses?category=AI" },
-    { label: "Bioinformatics", href: "/courses?category=BIOINFORMATICS" },
-    { label: "Research", href: "/courses?category=RESEARCH" },
-  ],
-  company: [
-    { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/team" },
-    { label: "Startup", href: "/startup" },
-    { label: "Partners", href: "/partners" },
-    { label: "Blog", href: "/blog" },
-  ],
-  services: [
-    { label: "AI Automation", href: "/services/ai-automation" },
-    { label: "Web Development", href: "/services/web-development" },
-    { label: "App Development", href: "/services/app-development" },
-    { label: "Consulting", href: "/services/consulting" },
-    { label: "Contact Us", href: "/contact" },
-  ],
-};

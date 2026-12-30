@@ -65,8 +65,8 @@ export function Toaster() {
           key={t.id}
           open
           className={cn(
-            "flex items-start gap-3 rounded-xl border bg-[#111827] p-4 shadow-xl",
-            "border-[#1f2937] text-[#f9fafb]",
+            "flex items-start gap-3 rounded-xl border bg-white p-4 shadow-xl",
+            "border-line text-[#f9fafb]",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-80 data-[state=open]:slide-in-from-bottom-4"
           )}
@@ -75,12 +75,12 @@ export function Toaster() {
           <div className="flex-1 min-w-0">
             <ToastPrimitive.Title className="text-sm font-semibold">{t.title}</ToastPrimitive.Title>
             {t.description && (
-              <ToastPrimitive.Description className="text-xs text-[#9ca3af] mt-0.5">
+              <ToastPrimitive.Description className="text-xs text-muted mt-0.5">
                 {t.description}
               </ToastPrimitive.Description>
             )}
           </div>
-          <ToastPrimitive.Close className="text-[#6b7280] hover:text-white transition-colors">
+          <ToastPrimitive.Close className="text-muted hover:text-ink transition-colors">
             <X className="w-4 h-4" />
           </ToastPrimitive.Close>
         </ToastPrimitive.Root>

@@ -1,178 +1,73 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeader } from "@/components/shared/section-header";
-import { CheckCircle2, Microscope, Cpu, Dna, FlaskConical, ArrowRight } from "lucide-react";
+import { CtaBand } from "@/components/shared/cta-band";
+import { contactLink } from "@/constants/programs";
 
 export const metadata: Metadata = {
-  title: "Our Startup",
-  description: "Learn about our portable sepsis diagnostic device using Oxford Nanopore MinION sequencing and AI.",
+  title: "SepDX research",
+  description: "SepDX is a research-stage project using portable DNA sequencing and AI to help detect sepsis sooner.",
 };
 
-const pipeline = [
-  { icon: FlaskConical, step: "01", title: "Blood Sample Collection", description: "Rapid blood sample extraction from patient with minimal invasiveness.", color: "#ef4444" },
-  { icon: Dna, step: "02", title: "MinION NGS Sequencing", description: "Oxford Nanopore Technology's MinION performs real-time DNA sequencing of pathogens.", color: "#f59e0b" },
-  { icon: Cpu, step: "03", title: "Bioinformatics Pipeline", description: "Custom pipelines align sequences, identify variants, and classify pathogens with high accuracy.", color: "#D44500" },
-  { icon: Microscope, step: "04", title: "ML/DL Diagnosis", description: "Deep learning models analyze patterns to identify sepsis-causing organisms and antibiotic resistance markers.", color: "#7c3aed" },
+const steps = [
+  { title: "Blood sample", text: "A small sample is taken from the patient." },
+  { title: "DNA sequencing", text: "A portable Oxford Nanopore MinION reads the DNA in it." },
+  { title: "AI analysis", text: "Our software looks for organisms that can cause sepsis." },
+  { title: "Report", text: "The aim is an answer within hours, to support the doctor's decision." },
+];
+
+const methods = [
+  ["Sequencing device", "Oxford Nanopore MinION"],
+  ["Data analysis", "Our own bioinformatics pipelines in Python and R"],
+  ["Pattern recognition", "Deep learning models"],
+  ["What we look for", "Disease-causing organisms and antibiotic resistance genes"],
 ];
 
 export default function StartupPage() {
   return (
     <>
-      <PageHero
-        badge="Our Startup"
-        title="Diagnosing Sepsis at the"
-        titleHighlight="Point of Care"
-        description="We are building a portable diagnostic device that can identify sepsis-causing pathogens from blood samples in hours — not days — using Oxford Nanopore sequencing and artificial intelligence."
-      />
-
-      {/* Problem */}
-      <section className="py-20 bg-[#f8fafc]">
-        <div className="container-wide">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeader
-                badge="The Problem"
-                title="Sepsis Kills"
-                titleHighlight="11 Million People"
-                description="Every year, sepsis — a life-threatening response to infection — kills 11 million people worldwide. Early, accurate diagnosis is critical, but current methods take 48–72 hours."
-              />
-              <div className="space-y-3 mt-4">
-                {[
-                  "Traditional cultures take 48-72 hours",
-                  "Broad-spectrum antibiotics cause resistance",
-                  "Poor access to diagnostic labs in low-income settings",
-                  "Minutes matter in ICU settings",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm text-[#334155]">
-                    <div className="w-2 h-2 rounded-full bg-[#ef4444] shrink-0" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#e2e8f0] bg-white shadow-sm p-8">
-              <div className="text-center mb-6">
-                <div className="text-4xl font-bold text-[#ef4444]">11M</div>
-                <div className="text-sm text-[#64748b] mt-1">Deaths per year from sepsis</div>
-              </div>
-              <div className="grid grid-cols-2 gap-4 text-center">
-                {[
-                  { val: "48-72h", label: "Current diagnosis time", bad: true },
-                  { val: "&lt;4h", label: "Our target diagnosis time", bad: false },
-                  { val: "70%", label: "Mortality if untreated", bad: true },
-                  { val: "NGS", label: "Technology used", bad: false },
-                ].map(({ val, label, bad }) => (
-                  <div key={label} className="rounded-xl bg-[#f8fafc] border border-[#e2e8f0] p-4">
-                    <div className={`text-xl font-bold ${bad ? "text-[#ef4444]" : "text-[#F07000]"}`} dangerouslySetInnerHTML={{ __html: val }} />
-                    <div className="text-xs text-[#94a3b8] mt-1">{label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      <PageHero title="SepDX: finding the cause of sepsis sooner" description="A research project that combines portable DNA sequencing with AI. It is not yet a medical product." />
+      <section className="bg-white">
+        <div className="container-wide py-20 grid gap-12 lg:grid-cols-2 lg:items-center">
+          <SectionHeader
+            title="Why it matters"
+            description="Sepsis is a life-threatening reaction to infection. Finding the organism behind it usually relies on growing a blood culture, which can take days. Doctors often have to start treatment before they know."
+            className="mb-0"
+          />
+          <div className="rounded-[2.5rem] bg-primary text-white p-10">
+            <p className="font-display font-bold text-6xl md:text-7xl">11 million</p>
+            <p className="mt-3 text-xl">sepsis-related deaths worldwide in 2017</p>
+            <p className="mt-4 text-sm">Source: Rudd et al., The Lancet, 2020</p>
           </div>
         </div>
       </section>
-
-      {/* Solution pipeline */}
-      <section className="py-20 bg-white">
-        <div className="container-wide">
-          <SectionHeader
-            badge="Our Solution"
-            title="From Blood to"
-            titleHighlight="Diagnosis in Hours"
-            description="Our end-to-end pipeline combines portable sequencing hardware with cutting-edge bioinformatics and AI."
-            center
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-            {pipeline.map(({ icon: Icon, step, title, description, color }) => (
-              <div key={step} className="relative">
-                <div className="rounded-xl border border-[#e2e8f0] bg-white shadow-sm p-6 h-full">
-                  <span className="text-xs font-bold text-[#cbd5e1]">{step}</span>
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center my-4"
-                    style={{ background: `${color}15`, border: `1px solid ${color}25` }}>
-                    <Icon className="w-6 h-6" style={{ color }} />
-                  </div>
-                  <h3 className="font-bold text-[#0f172a] mb-2">{title}</h3>
-                  <p className="text-sm text-[#64748b] leading-relaxed">{description}</p>
-                </div>
+      <section className="bg-gold">
+        <div className="container-wide py-20">
+          <h2 className="text-3xl md:text-4xl">How it is meant to work</h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s) => (
+              <li key={s.title} className="border-t-4 border-ink pt-4">
+                <h3 className="text-2xl">{s.title}</h3>
+                <p className="mt-2 text-lg">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="bg-white">
+        <div className="container-wide py-20">
+          <h2 className="text-3xl md:text-4xl">What we use</h2>
+          <dl className="mt-8 border-t-2 border-ink">
+            {methods.map(([term, detail]) => (
+              <div key={term} className="grid gap-1 md:grid-cols-[1fr_2fr] border-b border-line py-5 text-lg">
+                <dt className="font-bold">{term}</dt>
+                <dd className="text-body">{detail}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
-
-      {/* Tech Stack */}
-      <section className="py-20 bg-[#f8fafc]">
-        <div className="container-wide">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeader
-                badge="Technology"
-                title="Built on"
-                titleHighlight="Oxford Nanopore Technology"
-              />
-              <div className="space-y-4">
-                {[
-                  { label: "Sequencing Device", value: "Oxford Nanopore MinION" },
-                  { label: "Analysis", value: "Custom bioinformatics pipelines (Python, R)" },
-                  { label: "Machine Learning", value: "Deep Neural Networks (TensorFlow/PyTorch)" },
-                  { label: "Pathogen Detection", value: "Metagenomics & variant calling" },
-                  { label: "Resistance Profiling", value: "Antibiotic resistance gene detection" },
-                ].map(({ label, value }) => (
-                  <div key={label} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-[#F07000] mt-0.5 shrink-0" />
-                    <div>
-                      <span className="text-sm font-medium text-[#0f172a]">{label}: </span>
-                      <span className="text-sm text-[#64748b]">{value}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Incubators */}
-            <div className="space-y-4">
-              <h3 className="font-bold text-[#0f172a] text-lg">Incubated At</h3>
-              {[
-                {
-                  name: "National Incubation Center Faisalabad",
-                  short: "NIC Faisalabad",
-                  description: "Pakistan's premier tech incubator providing mentorship, funding access, and resources for early-stage startups.",
-                  color: "#D44500",
-                },
-                {
-                  name: "Beaconhouse International College",
-                  short: "BIC",
-                  description: "An academic incubation hub fostering research-driven innovation at the university level.",
-                  color: "#F07000",
-                },
-              ].map(({ name, short, description, color }) => (
-                <div key={short} className="rounded-xl border bg-white shadow-sm p-5"
-                  style={{ borderColor: `${color}30` }}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 rounded-full" style={{ background: color }} />
-                    <span className="font-semibold text-[#0f172a] text-sm">{name}</span>
-                  </div>
-                  <p className="text-sm text-[#64748b] leading-relaxed">{description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 bg-white text-center border-t border-[#e2e8f0]">
-        <div className="container-narrow">
-          <h2 className="text-3xl font-bold text-[#0f172a] mb-4">Interested in Collaborating?</h2>
-          <p className="text-[#64748b] mb-8">We welcome research partnerships, investment discussions, and clinical collaborations.</p>
-          <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-gradient-to-r from-[#D44500] to-[#F07000] text-white font-semibold hover:opacity-90 transition-opacity">
-            Get in Touch <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      <CtaBand title="Work with us on SepDX" description="We are looking for clinical and research partners." href={contactLink("SepDX research partnership")} label="Get in touch" />
     </>
   );
 }

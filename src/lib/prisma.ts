@@ -5,8 +5,19 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({ adapter: createAdapter(process.env.DATABASE_URL) });
+function getClient(): PrismaClient {
+  globalForPrisma.prisma ??= new PrismaClient({
+    adapter: createAdapter(process.env.DATABASE_URL),
+  });
+  return globalForPrisma.prisma;
+}
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+// Connects on first use, so a missing or wrong DATABASE_URL breaks only the
+// pages that need the database instead of the whole site.
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, property) {
+    const client = getClient();
+    const value = Reflect.get(client, property);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
