@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { registerSchema, type RegisterInput } from "@/lib/validations";
 import { toast } from "@/components/ui/toaster";
+import { GoogleSignIn } from "@/components/shared/google-sign-in";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -52,18 +53,7 @@ export default function RegisterPage() {
         <CardDescription>Start your learning journey with Microinformatics</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Button variant="outline" className="w-full" onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
-          <span className="text-base font-bold">G</span> Continue with Google
-        </Button>
-
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-line" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="bg-white px-3 text-muted">or register with email</span>
-          </div>
-        </div>
+        <GoogleSignIn callbackUrl="/dashboard" divider="or register with email" />
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-1.5">

@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { loginSchema, type LoginInput } from "@/lib/validations";
 import { safeCallbackPath } from "@/lib/safe-redirect";
 import { toast } from "@/components/ui/toaster";
+import { GoogleSignIn } from "@/components/shared/google-sign-in";
 
 // Reading the address bar's query needs a Suspense boundary for static rendering.
 export default function LoginPage() {
@@ -61,24 +62,7 @@ function LoginForm() {
         <CardDescription>Sign in to your Microinformatics account</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Google */}
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={() => signIn("google", { callbackUrl })}
-        >
-          <span className="text-base font-bold">G</span>
-          Continue with Google
-        </Button>
-
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-line" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="bg-white px-3 text-muted">or continue with email</span>
-          </div>
-        </div>
+        <GoogleSignIn callbackUrl={callbackUrl} divider="or continue with email" />
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-1.5">
