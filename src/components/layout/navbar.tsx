@@ -196,6 +196,14 @@ export function Navbar() {
                 >
                   <LayoutDashboard className="w-4 h-4" /> Dashboard
                 </Link>
+                {session.user.role === "ADMIN" && (
+                  <Link
+                    href="/admin"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-2xl text-base text-body hover:text-ink hover:bg-sand"
+                  >
+                    <Shield className="w-4 h-4" /> Admin panel
+                  </Link>
+                )}
                 <button
                   onClick={() => signOut({ callbackUrl: "/" })}
                   className="flex items-center gap-2 px-3 py-2.5 rounded-2xl text-base text-error hover:bg-sand w-full text-left"
