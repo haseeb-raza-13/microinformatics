@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { publicQuery } from "@/lib/public-query";
 import { ProgramList } from "@/components/shared/program-list";
@@ -7,6 +8,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { CourseCard } from "@/components/courses/course-card";
 import { CourseFilters } from "@/components/courses/course-filters";
 import { EmptyState } from "@/components/shared/empty-state";
+import { Button } from "@/components/ui/button";
 import { BookOpen } from "lucide-react";
 import { COURSE_CATEGORIES, COURSE_LEVELS } from "@/constants/courses";
 
@@ -54,6 +56,8 @@ export default async function CoursesPage({ searchParams }: PageProps) {
     prisma.course.count({ where }),
   ]));
   const [courses, total] = found ?? [[], 0];
+  const pageLink = (to: number) =>
+    `/courses?${new URLSearchParams({ ...(category && { category }), ...(level && { level }), ...(search && { search }), page: String(to) })}`;
 
   return (
     <>
@@ -89,11 +93,17 @@ export default async function CoursesPage({ searchParams }: PageProps) {
 
               {/* Pagination */}
               {total > limit && (
-                <div className="flex items-center justify-center gap-2 mt-10">
+                <nav aria-label="Course pages" className="flex flex-wrap items-center justify-center gap-4 mt-10">
+                  {page > 1 && (
+                    <Button variant="outline" size="sm" asChild><Link href={pageLink(page - 1)}>Previous</Link></Button>
+                  )}
                   <span className="text-sm text-muted">
                     Showing {(page - 1) * limit + 1}–{Math.min(page * limit, total)} of {total} courses
                   </span>
-                </div>
+                  {page * limit < total && (
+                    <Button variant="outline" size="sm" asChild><Link href={pageLink(page + 1)}>Next</Link></Button>
+                  )}
+                </nav>
               )}
             </>
           )}
