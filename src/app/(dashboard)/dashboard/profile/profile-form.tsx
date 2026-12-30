@@ -57,8 +57,8 @@ export function ProfileForm({ user }: ProfileFormProps) {
   return (
     <div className="max-w-xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-white">My Profile</h1>
-        <p className="text-[#9ca3af] mt-1">Update your personal information</p>
+        <h1 className="text-2xl font-bold text-ink">My Profile</h1>
+        <p className="text-muted mt-1">Update your personal information</p>
       </div>
 
       {/* Avatar */}
@@ -68,12 +68,12 @@ export function ProfileForm({ user }: ProfileFormProps) {
           <AvatarFallback className="text-2xl">{getInitials(user.name)}</AvatarFallback>
         </Avatar>
         <div>
-          <p className="font-semibold text-white">{user.name}</p>
-          <p className="text-sm text-[#9ca3af]">{user.email}</p>
+          <p className="font-semibold text-ink">{user.name}</p>
+          <p className="text-sm text-muted">{user.email}</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 rounded-xl border border-[#1f2937] bg-[#111827] p-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 [&_label]:text-[#d1d5db] rounded-xl border border-[#1f2937] bg-[#111827] p-6">
         <div className="space-y-1.5">
           <Label>Full Name</Label>
           <Input error={!!errors.name} {...register("name")} />

@@ -57,8 +57,8 @@ export default async function DashboardCoursesPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">My Courses</h1>
-          <p className="text-[#9ca3af] mt-1">{enrollments.length} enrolled course{enrollments.length !== 1 ? "s" : ""}</p>
+          <h1 className="text-2xl font-bold text-ink">My Courses</h1>
+          <p className="text-muted mt-1">{enrollments.length} enrolled course{enrollments.length !== 1 ? "s" : ""}</p>
         </div>
         <Link
           href="/courses"

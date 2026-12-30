@@ -30,8 +30,8 @@ export default async function AdminCoursesPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Courses</h1>
-          <p className="text-[#9ca3af] mt-1">{courses.length} total courses</p>
+          <h1 className="text-2xl font-bold text-ink">Courses</h1>
+          <p className="text-muted mt-1">{courses.length} total courses</p>
         </div>
         <Link
           href="/admin/courses/new"

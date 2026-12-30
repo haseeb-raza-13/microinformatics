@@ -10,8 +10,8 @@ export default async function AdminInquiriesPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Inquiries</h1>
-        <p className="text-[#9ca3af] mt-1">
+        <h1 className="text-2xl font-bold text-ink">Inquiries</h1>
+        <p className="text-muted mt-1">
           {inquiries.filter((i) => i.status === "NEW").length} new ·{" "}
           {inquiries.length} total
         </p>

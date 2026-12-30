@@ -18,8 +18,8 @@ export default async function AdminBlogPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Blog Posts</h1>
-          <p className="text-[#9ca3af] mt-1">{posts.length} total posts</p>
+          <h1 className="text-2xl font-bold text-ink">Blog Posts</h1>
+          <p className="text-muted mt-1">{posts.length} total posts</p>
         </div>
         <Link
           href="/admin/blog/new"

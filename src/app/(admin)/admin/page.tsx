@@ -61,8 +61,8 @@ export default async function AdminDashboardPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
-        <p className="text-[#9ca3af] mt-1">Welcome back, {session.user.name}</p>
+        <h1 className="text-2xl font-bold text-ink">Admin Dashboard</h1>
+        <p className="text-muted mt-1">Welcome back, {session.user.name}</p>
       </div>
 
       {/* Stats grid */}
@@ -152,7 +152,7 @@ export default async function AdminDashboardPage() {
 
       {/* Quick actions */}
       <div>
-        <h2 className="font-bold text-white mb-4">Quick Actions</h2>
+        <h2 className="font-bold text-ink mb-4">Quick Actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             { label: "New Course", href: "/admin/courses/new", icon: BookOpen, color: "#F07000" },

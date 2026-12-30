@@ -13,8 +13,8 @@ export default async function AdminTeamPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Team Members</h1>
-          <p className="text-[#9ca3af] mt-1">{members.length} members</p>
+          <h1 className="text-2xl font-bold text-ink">Team Members</h1>
+          <p className="text-muted mt-1">{members.length} members</p>
         </div>
         <Link
           href="/admin/team/new"
