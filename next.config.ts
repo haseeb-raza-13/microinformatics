@@ -1,15 +1,11 @@
 import type { NextConfig } from "next";
+import { IMAGE_HOSTS } from "./src/constants/images";
 
 const nextConfig: NextConfig = {
   // Reads its own data files, so it must not be bundled.
   serverExternalPackages: ["pdfkit"],
   images: {
-    remotePatterns: [
-      { hostname: "res.cloudinary.com" },
-      { hostname: "lh3.googleusercontent.com" },
-      { hostname: "avatars.githubusercontent.com" },
-      { hostname: "images.unsplash.com" },
-    ],
+    remotePatterns: IMAGE_HOSTS.map((hostname) => ({ hostname })),
   },
   // Disable x-powered-by header
   poweredByHeader: false,

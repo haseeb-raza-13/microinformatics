@@ -1,6 +1,7 @@
 import { isPrintableName } from "./certificate-name";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { isExternalImage } from "../constants/images";
 import { hasCourseAccess } from "./access";
 import { parseDatabaseUrl } from "./db-adapter";
 import { rateLimit } from "./rate-limit";
@@ -58,6 +59,10 @@ describe("validation", () => {
 });
 
 describe("helpers", () => {
+  it("knows which images Next.js may resize", () => {
+    expect(["/a.png", "https://images.unsplash.com/a.jpg"].some(isExternalImage)).toBe(false);
+    expect(["https://example.com/a.jpg", "https://%"].every(isExternalImage)).toBe(true);
+  });
   it("rate limits, then resets", () => {
     expect([1, 2, 3].map(() => rateLimit("k", 2, 1000, 0))).toEqual([true, true, false]);
     expect(rateLimit("k", 2, 1000, 1000)).toBe(true);
