@@ -27,7 +27,8 @@ Needs Node.js 22 or 24, and a MySQL 8 or MariaDB database.
 ## Database changes
 
 Edit `prisma/schema.prisma`, then run `npm run db:migrate`. Commit the new folder in
-`prisma/migrations`. On the server, run `npm run db:deploy`.
+`prisma/migrations`. The server applies it on the next deployment;
+see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Rules
 

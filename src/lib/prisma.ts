@@ -8,6 +8,9 @@ const globalForPrisma = globalThis as unknown as {
 function getClient(): PrismaClient {
   globalForPrisma.prisma ??= new PrismaClient({
     adapter: createAdapter(process.env.DATABASE_URL),
+    // Never returned unless a query asks for it with omit: { materialsUrl: false }.
+    // Only do that after checking enrolment or admin rights.
+    omit: { course: { materialsUrl: true } },
   });
   return globalForPrisma.prisma;
 }

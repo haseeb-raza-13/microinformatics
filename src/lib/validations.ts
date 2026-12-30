@@ -56,6 +56,7 @@ const courseFields = z.object({
   longDescription: z.string().optional(),
   thumbnailUrl: optionalAsset,
   previewVideoUrl: optionalUrl,
+  materialsUrl: optionalUrl,
   category: z.enum(["DATA_SCIENCE", "AI", "BIOINFORMATICS", "RESEARCH"]),
   level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]),
   status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]),

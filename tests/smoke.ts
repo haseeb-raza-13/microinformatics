@@ -70,6 +70,20 @@ async function run() {
   const paid = await db.course.findFirstOrThrow({ where: { status: "PUBLISHED", price: { gt: 0 } }, include: { sections: { include: { lessons: true } } } });
   const draft = await db.blogPost.findFirst({ where: { status: "DRAFT" } });
 
+  const link = (await db.course.findUniqueOrThrow({ where: { id: free.id }, select: { materialsUrl: true } })).materialsUrl;
+  const paidLink = (await db.course.findUniqueOrThrow({ where: { id: paid.id }, select: { materialsUrl: true } })).materialsUrl;
+  check("free course has a materials link", !!link);
+  const shows = (text: string, url: string | null) => !!url && text.includes(url);
+
+  // Hosting
+  check("health check", (await guest.request("GET", "/api/health")).json?.ok === true);
+  check("unknown page gives 404", (await guest.request("GET", "/no-such-page")).status === 404);
+  check("sitemap lists courses", (await guest.request("GET", "/sitemap.xml")).text.includes(`/courses/${free.slug}`));
+  for (const path of ["/", "/courses", `/courses/${free.slug}`, `/courses/${paid.slug}`, "/api/courses", `/api/courses/${free.id}`, `/api/courses/${paid.id}`]) {
+    const { text } = await guest.request("GET", path);
+    check(`materials link not exposed on ${path.replace(free.id, "[free]").replace(paid.id, "[paid]")}`, !shows(text, link) && !shows(text, paidLink) && !text.includes("materialsUrl"));
+  }
+
   // Public pages
   for (const path of ["/", "/courses", `/courses/${free.slug}`, "/team", "/services", "/blog", "/services/ai-automation"]) {
     const res = await guest.request("GET", path);
@@ -106,6 +120,9 @@ async function run() {
   check("lessons closed before enrolling", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 307);
   check("free enrolment works", (await student.request("POST", `/api/courses/${free.id}/enroll`)).status < 300);
   check("lessons open after enrolling", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 200);
+  check("materials link shown on the course page", shows((await student.request("GET", `/courses/${free.slug}`)).text, link));
+  check("materials link shown in the lessons", shows((await student.request("GET", `/courses/${free.slug}/learn`)).text, link));
+  check("paid materials stay hidden", !shows((await student.request("GET", `/courses/${paid.slug}`)).text, paidLink));
   check("paid course cannot be taken free", (await student.request("POST", `/api/courses/${paid.id}/enroll`)).status === 402);
   const lessons = free.sections.flatMap((s) => s.lessons);
   check("other course's lesson refused", (await student.request("PUT", `/api/courses/${free.id}/progress`, { lessonId: paid.sections[0].lessons[0].id })).status === 404);
@@ -114,6 +131,7 @@ async function run() {
   check("finishing all lessons completes the course", last?.json?.finished === true && last.json.progress === 100, last?.json);
   await db.enrollment.updateMany({ where: { courseId: free.id, user: { email: "student@smoke.test" } }, data: { status: "REFUNDED" } });
   check("refunded student loses access", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 307);
+  check("refunded student loses the materials link", !shows((await student.request("GET", `/courses/${free.slug}`)).text, link));
 
   // Admin
   await db.user.create({ data: { name: "Smoke Admin", email: "admin@smoke.test", role: "ADMIN", password: await bcrypt.hash(PASSWORD, 12) } });
@@ -128,6 +146,9 @@ async function run() {
   check("admin creates a course", created.status === 201, created.json);
   const edited = await admin.request("PUT", `/api/courses/${created.json?.id}`, { title: "Smoke test course, edited" });
   check("editing the title keeps other fields", edited.json?.price === 1500 && edited.json?.featured === true, edited.json);
+  await admin.request("PUT", `/api/courses/${created.json?.id}`, { materialsUrl: "https://drive.google.com/drive/folders/smoke" });
+  check("admin sees the saved materials link", (await admin.request("GET", `/admin/courses/${created.json?.id}`)).text.includes("folders/smoke"));
+  check("unsafe materials link refused", (await admin.request("PUT", `/api/courses/${created.json?.id}`, { materialsUrl: "javascript:alert(1)" })).status === 422);
   check("unpublished course is hidden", (await guest.request("GET", "/courses/smoke-test-course")).status === 404);
   check("admin deletes the course", (await admin.request("DELETE", `/api/courses/${created.json?.id}`)).status === 200);
   await db.user.update({ where: { email: "admin@smoke.test" }, data: { role: "STUDENT" } });
@@ -136,7 +157,7 @@ async function run() {
 
 async function main() {
   const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
-    env: { ...process.env, NODE_ENV: "production", NEXTAUTH_URL: BASE, SMTP_HOST: "127.0.0.1", SMTP_PORT: "1", SMTP_USER: "", SMTP_PASS: "" },
+    env: { ...process.env, NODE_ENV: "production", NEXTAUTH_URL: BASE, SMTP_HOST: "127.0.0.1", SMTP_PORT: "1", SMTP_USER: "test@smoke.test", SMTP_PASS: "" },
     stdio: ["ignore", "ignore", "pipe"],
   });
   let errors = "";

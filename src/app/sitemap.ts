@@ -1,8 +1,23 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/constants/site";
+import { prisma } from "@/lib/prisma";
+import { publicQuery } from "@/lib/public-query";
+
+export const dynamic = "force-dynamic";
 
 const paths = ["", "/courses", "/internships", "/events", "/chapters", "/about", "/team", "/partners", "/startup", "/services", "/blog", "/contact", "/privacy", "/terms"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: `${siteConfig.url}${path}` }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const found = await publicQuery(() => Promise.all([
+    prisma.course.findMany({ where: { status: "PUBLISHED" }, select: { slug: true } }),
+    prisma.service.findMany({ select: { slug: true } }),
+    prisma.blogPost.findMany({ where: { status: "PUBLISHED" }, select: { slug: true } }),
+  ]));
+  const [courses, services, posts] = found ?? [[], [], []];
+  return [
+    ...paths,
+    ...courses.map((c) => `/courses/${c.slug}`),
+    ...services.map((s) => `/services/${s.slug}`),
+    ...posts.map((p) => `/blog/${p.slug}`),
+  ].map((path) => ({ url: `${siteConfig.url}${path}` }));
 }

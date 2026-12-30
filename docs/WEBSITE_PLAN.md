@@ -183,7 +183,6 @@ This puts a professional site live early, instead of waiting for every feature.
 **Before Stage 2**
 - Your exact Hostinger plan name
 - SECP registration number and registered address, if you want them shown
-- Social media links
 
 **Before Stage 3**
 - Google Drive links with course titles, prices and which are free

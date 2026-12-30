@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { siteConfig } from "@/constants/site";
 import { escapeHtml } from "@/lib/utils";
 
 const smtpPort = Number(process.env.SMTP_PORT) || 587;
@@ -7,11 +8,23 @@ export const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: smtpPort,
   secure: smtpPort === 465,
+  // Fail quickly when the mail server is unreachable.
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
 });
+
+/** Without mail settings the site still works; messages stay in the admin inbox. */
+async function send(message: { to: string | undefined; subject: string; html: string }) {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !message.to) {
+    console.warn("Email not sent: SMTP settings or recipient missing.");
+    return;
+  }
+  await transporter.sendMail({ from: { name: "Microinformatics", address: process.env.SMTP_USER }, ...message });
+}
 
 export async function sendAdminInquiryNotification(data: {
   name: string;
@@ -20,8 +33,7 @@ export async function sendAdminInquiryNotification(data: {
   subject: string;
   message: string;
 }) {
-  await transporter.sendMail({
-    from: `"Microinformatics" <${process.env.SMTP_USER}>`,
+  await send({
     to: process.env.ADMIN_EMAIL,
     subject: `[New Inquiry] ${data.subject}`,
     html: `
@@ -42,8 +54,7 @@ export async function sendInquiryConfirmation(data: {
   email: string;
   subject: string;
 }) {
-  await transporter.sendMail({
-    from: `"Microinformatics" <${process.env.SMTP_USER}>`,
+  await send({
     to: data.email,
     subject: `We received your inquiry — ${data.subject}`,
     html: `
@@ -62,15 +73,14 @@ export async function sendEnrollmentConfirmation(data: {
   email: string;
   courseName: string;
 }) {
-  await transporter.sendMail({
-    from: `"Microinformatics" <${process.env.SMTP_USER}>`,
+  await send({
     to: data.email,
     subject: `Enrollment Confirmed — ${data.courseName}`,
     html: `
       <h2>You're enrolled!</h2>
       <p>Hi ${escapeHtml(data.name)},</p>
       <p>You have been successfully enrolled in <strong>${escapeHtml(data.courseName)}</strong>.</p>
-      <p><a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard/courses">Go to your dashboard</a> to start learning.</p>
+      <p><a href="${siteConfig.url}/dashboard/courses">Go to your dashboard</a> to start learning.</p>
       <br/>
       <p>Best regards,<br/>The Microinformatics Team</p>
     `,

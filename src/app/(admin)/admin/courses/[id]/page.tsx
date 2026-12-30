@@ -7,7 +7,7 @@ interface PageProps { params: Promise<{ id: string }> }
 
 export default async function EditCoursePage({ params }: PageProps) {
   const { id } = await params;
-  const course = await prisma.course.findUnique({ where: { id } });
+  const course = await prisma.course.findUnique({ where: { id }, omit: { materialsUrl: false } });
   if (!course) notFound();
 
   return (
@@ -20,6 +20,7 @@ export default async function EditCoursePage({ params }: PageProps) {
         longDescription: course.longDescription,
         thumbnailUrl: course.thumbnailUrl,
         previewVideoUrl: course.previewVideoUrl,
+        materialsUrl: course.materialsUrl,
         category: course.category,
         level: course.level,
         status: course.status,

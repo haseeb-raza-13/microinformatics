@@ -12,7 +12,10 @@ export const siteConfig = {
   chapters: ["Faisalabad", "Lahore", "Islamabad", "Karachi"],
   address: "Amin Town, West Canal Road, Faisalabad, Pakistan",
   // Add only accounts the company has confirmed; the footer shows what is here.
-  socials: [] as { label: string; href: string }[],
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/microinformatics/" },
+    { label: "Instagram", href: "https://www.instagram.com/microinformatics_updates/" },
+  ] as { label: string; href: string }[],
   leadership: [
     { name: "Haseeb Raza", role: "Chief Executive Officer" },
     { name: "Muhammad Subhan", role: "Director Human Resource" },
@@ -23,12 +26,12 @@ export const siteConfig = {
     {
       name: "National Incubation Center Faisalabad",
       short: "NIC Faisalabad",
-      url: "https://nicfaisalabad.com",
+      url: "https://www.nicfaisalabad.com/",
     },
     {
-      name: "Beaconhouse International College",
+      name: "Beaconhouse International College Faisalabad",
       short: "BIC",
-      url: "https://beaconhouse.edu.pk",
+      url: "https://bic.edu.pk/",
     },
   ],
 };

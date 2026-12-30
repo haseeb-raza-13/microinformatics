@@ -18,6 +18,7 @@ const schema = z.object({
   longDescription: z.string().optional(),
   thumbnailUrl: z.string().optional(),
   previewVideoUrl: z.string().url("Enter a valid URL").optional().or(z.literal("")),
+  materialsUrl: z.string().url("Enter a valid URL").optional().or(z.literal("")),
   category: z.enum(["DATA_SCIENCE", "AI", "BIOINFORMATICS", "RESEARCH"]),
   level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]),
   status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).default("DRAFT"),
@@ -40,6 +41,7 @@ type Course = {
   longDescription: string | null;
   thumbnailUrl: string | null;
   previewVideoUrl: string | null;
+  materialsUrl: string | null;
   category: "DATA_SCIENCE" | "AI" | "BIOINFORMATICS" | "RESEARCH";
   level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
@@ -65,6 +67,7 @@ export function CourseForm({ course }: { course?: Course }) {
           longDescription: course.longDescription ?? "",
           thumbnailUrl: course.thumbnailUrl ?? "",
           previewVideoUrl: course.previewVideoUrl ?? "",
+          materialsUrl: course.materialsUrl ?? "",
           category: course.category,
           level: course.level,
           status: course.status,
@@ -180,6 +183,13 @@ export function CourseForm({ course }: { course?: Course }) {
             <Input placeholder="https://..." error={!!errors.previewVideoUrl} {...register("previewVideoUrl")} />
             {errors.previewVideoUrl && <p className="text-xs text-[#ef4444]">{errors.previewVideoUrl.message}</p>}
           </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label htmlFor="materialsUrl">Course materials link</Label>
+          <Input id="materialsUrl" placeholder="https://drive.google.com/drive/folders/..." error={!!errors.materialsUrl} {...register("materialsUrl")} />
+          {errors.materialsUrl && <p className="text-xs text-[#ef4444]">{errors.materialsUrl.message}</p>}
+          <p className="text-xs text-[#9ca3af]">Google Drive folder or GitHub repository. Shown only to enrolled students.</p>
         </div>
       </div>
 

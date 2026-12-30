@@ -137,6 +137,8 @@ model Course {
   longDescription String?        @db.LongText
   thumbnailUrl    String?        @db.Text
   previewVideoUrl String?        @db.Text
+  /// Drive folder or repository. Only for enrolled students; see src/lib/prisma.ts
+  materialsUrl    String?        @db.Text
   category        CourseCategory
   level           CourseLevel
   status          CourseStatus   @default(DRAFT)

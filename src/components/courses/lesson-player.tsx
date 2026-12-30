@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CheckCircle2, Circle, Play, FileText, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
+import { CheckCircle2, Circle, ExternalLink, Play, FileText, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "@/components/ui/toaster";
@@ -18,9 +18,10 @@ interface Props {
   currentLesson: Lesson | null;
   completedLessonIds: Set<string>;
   userId: string;
+  materialsUrl: string | null;
 }
 
-export function LessonPlayer({ course, currentLesson, completedLessonIds, userId }: Props) {
+export function LessonPlayer({ course, currentLesson, completedLessonIds, materialsUrl }: Props) {
   const router = useRouter();
   const [completed, setCompleted] = useState(new Set(completedLessonIds));
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -122,7 +123,7 @@ export function LessonPlayer({ course, currentLesson, completedLessonIds, userId
                 </Link>
               </Button>
             )}
-            {!completed.has(currentLesson?.id ?? "") && (
+            {currentLesson && !completed.has(currentLesson.id) && (
               <Button variant="accent" size="sm" onClick={markComplete} disabled={marking}>
                 {marking ? "Saving..." : "Mark Complete"}
               </Button>
@@ -138,6 +139,19 @@ export function LessonPlayer({ course, currentLesson, completedLessonIds, userId
         </div>
 
         <div className="max-w-3xl mx-auto p-6">
+          {materialsUrl && (
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#1f2937] bg-[#111827] p-5">
+              <div>
+                <p className="font-bold text-white">Course materials</p>
+                <p className="text-sm text-[#9ca3af]">Files for this course open in a new tab.</p>
+              </div>
+              <Button variant="gradient" asChild>
+                <a href={materialsUrl} target="_blank" rel="noopener noreferrer">
+                  Open course materials <ExternalLink className="w-4 h-4" />
+                </a>
+              </Button>
+            </div>
+          )}
           {currentLesson ? (
             <>
               <h1 className="text-2xl font-bold text-white mb-6">{currentLesson.title}</h1>
@@ -153,7 +167,7 @@ export function LessonPlayer({ course, currentLesson, completedLessonIds, userId
               ) : currentLesson.content ? (
                 <div className="prose-dark" dangerouslySetInnerHTML={{ __html: currentLesson.content }} />
               ) : (
-                <div className="text-[#9ca3af]">No content available.</div>
+                <div className="text-[#9ca3af]">{materialsUrl ? "This lesson has no recording yet. Use the course materials above." : "This lesson has no recording yet."}</div>
               )}
             </>
           ) : (

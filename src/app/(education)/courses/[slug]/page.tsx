@@ -5,6 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hasCourseAccess } from "@/lib/access";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { formatCurrency, formatDuration, toStringArray } from "@/lib/utils";
 import { getCategoryLabel } from "@/constants/courses";
@@ -12,7 +13,7 @@ import { EnrollButton } from "@/components/courses/enroll-button";
 import { CurriculumAccordion } from "@/components/courses/curriculum-accordion";
 import {
   Clock, Users, BookOpen, CheckCircle2, Globe,
-  BarChart2
+  BarChart2, ExternalLink
 } from "lucide-react";
 
 interface PageProps { params: Promise<{ slug: string }> }
@@ -55,11 +56,19 @@ export default async function CourseDetailPage({ params }: PageProps) {
   const tags = toStringArray(course.tags);
 
   let isEnrolled = false;
+  let materialsUrl: string | null = null;
   if (session) {
     const enrollment = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
     });
     isEnrolled = hasCourseAccess(enrollment);
+    if (isEnrolled) {
+      const materials = await prisma.course.findUnique({
+        where: { id: course.id },
+        select: { materialsUrl: true },
+      });
+      materialsUrl = materials?.materialsUrl || null;
+    }
   }
 
   return (
@@ -91,10 +100,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     {formatDuration(course.durationHours)}
                   </span>
                 )}
+                {totalLessons > 0 && (
                 <span className="flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4 text-primary" />
                   {totalLessons} lessons
                 </span>
+                )}
                 <span className="flex items-center gap-1.5">
                   <Globe className="w-4 h-4 text-primary" />
                   {course.language}
@@ -133,12 +144,19 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   isEnrolled={isEnrolled}
                   isLoggedIn={!!session}
                 />
+                {materialsUrl && (
+                  <Button variant="outline" size="lg" className="w-full mt-3" asChild>
+                    <a href={materialsUrl} target="_blank" rel="noopener noreferrer">
+                      Open course materials <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </Button>
+                )}
 
                 <Separator className="my-4" />
 
                 <div className="space-y-2 text-base text-muted">
                   {[
-                    { icon: BookOpen, text: `${totalLessons} lessons` },
+                    ...(totalLessons > 0 ? [{ icon: BookOpen, text: `${totalLessons} lessons` }] : []),
                     { icon: Clock, text: course.durationHours ? formatDuration(course.durationHours) : "Self-paced" },
                   ].map(({ icon: Icon, text }) => (
                     <div key={text} className="flex items-center gap-2">
@@ -173,10 +191,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
             )}
 
             {/* Curriculum */}
-            <div>
-              <h2 className="text-xl font-bold text-ink mb-4">Course Curriculum</h2>
-              <CurriculumAccordion sections={course.sections} isEnrolled={isEnrolled} />
-            </div>
+            {totalLessons > 0 && (
+              <div>
+                <h2 className="text-xl font-bold text-ink mb-4">Course Curriculum</h2>
+                <CurriculumAccordion sections={course.sections} isEnrolled={isEnrolled} />
+              </div>
+            )}
 
             {/* About instructor */}
             <div>

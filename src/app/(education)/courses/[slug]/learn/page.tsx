@@ -35,6 +35,12 @@ export default async function LearnPage({ params, searchParams }: PageProps) {
   });
   if (!hasCourseAccess(enrollment)) redirect(`/courses/${slug}`);
 
+  // Read only now that access is confirmed.
+  const { materialsUrl } = await prisma.course.findUniqueOrThrow({
+    where: { id: course.id },
+    select: { materialsUrl: true },
+  });
+
   // Get first lesson if none selected
   const firstLesson = course.sections[0]?.lessons[0];
   const currentLessonId = lessonId ?? firstLesson?.id;
@@ -58,6 +64,7 @@ export default async function LearnPage({ params, searchParams }: PageProps) {
       currentLesson={currentLesson}
       completedLessonIds={completedLessonIds}
       userId={session.user.id}
+      materialsUrl={materialsUrl || null}
     />
   );
 }

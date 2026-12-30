@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { hasCourseAccess } from "./access";
 import { parseDatabaseUrl } from "./db-adapter";
@@ -72,5 +73,20 @@ describe("helpers", () => {
       host: "127.0.0.1", port: 3306, user: "u", password: "p@ss", database: "db",
     });
     expect(() => parseDatabaseUrl("postgresql://u:p@h/db")).toThrow(/mysql/);
+  });
+});
+
+describe("migrations", () => {
+  // Table names ignore case on Windows but not on the Linux server.
+  it("alter tables using the exact name they were created with", () => {
+    const root = "prisma/migrations";
+    const sql = readdirSync(root, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => readFileSync(`${root}/${d.name}/migration.sql`, "utf8"))
+      .join("\n");
+    const created = new Set([...sql.matchAll(/CREATE TABLE `(\w+)`/g)].map((m) => m[1]));
+    for (const [, name] of sql.matchAll(/(?:ALTER TABLE|REFERENCES|DROP TABLE) `(\w+)`/g)) {
+      expect(created).toContain(name);
+    }
   });
 });

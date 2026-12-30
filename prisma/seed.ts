@@ -18,6 +18,10 @@ async function main() {
   // Credentials come from the environment so they never live in the repository.
   const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (process.argv.includes("--if-configured") && !adminEmail && !adminPassword) {
+    console.log("SEED_ADMIN_* not set: starter content skipped.");
+    return;
+  }
   if (!adminEmail || !adminPassword || adminPassword.length < 12) {
     throw new Error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (at least 12 characters) before seeding.");
   }
@@ -443,6 +447,61 @@ async function main() {
   console.log("✅ Course created:", internshipCourse.title);
 
   }
+
+  // ─── Course materials (public repositories linked in the instructor's CV) ──
+  // Fills empty links only, so a link changed in the admin panel is kept.
+  const materials = {
+    "git-and-github-bootcamp": "git_practice",
+    "smart-summer-internship-mlops": "mlops-projects",
+  };
+  for (const [slug, repo] of Object.entries(materials)) {
+    await prisma.course.updateMany({
+      where: { slug, materialsUrl: null },
+      data: { materialsUrl: `https://github.com/haseeb-raza-13/${repo}` },
+    });
+  }
+
+  // Unpublished until an administrator reviews the text and price.
+  const drafts = [
+    {
+      title: "Python and Data Science Internship",
+      slug: "python-and-data-science-internship",
+      description: "Notebooks and assignments covering Python basics, functions, files, classes, data analysis, databases, logging and Flask.",
+      category: "DATA_SCIENCE",
+      level: "BEGINNER",
+      tags: ["python", "data-science", "pandas", "flask"],
+      whatYouLearn: ["Python basics, functions and classes", "Data analysis with NumPy, pandas, Matplotlib and Seaborn", "SQLite databases, logging and Flask"],
+      repo: "internship_2025",
+    },
+    {
+      title: "NLP and Generative AI",
+      slug: "nlp-and-generative-ai",
+      description: "Notebooks on Python, Streamlit, natural language processing and image generation.",
+      category: "AI",
+      level: "INTERMEDIATE",
+      tags: ["nlp", "generative-ai", "python", "streamlit"],
+      whatYouLearn: ["Tokenization, stemming, lemmatization and tagging", "Bag of words, TF-IDF and Word2vec", "Simple apps with Streamlit"],
+      repo: "Gen_AI_Course",
+    },
+    {
+      title: "Complete Machine Learning Bootcamp",
+      slug: "complete-machine-learning-bootcamp",
+      description: "Hands-on machine learning notebooks, starting with simple, multiple and polynomial regression.",
+      category: "AI",
+      level: "INTERMEDIATE",
+      tags: ["machine-learning", "python", "regression"],
+      whatYouLearn: ["Simple and multiple linear regression", "Polynomial regression"],
+      repo: "ml_projects",
+    },
+  ];
+  for (const { repo, ...draft } of drafts) {
+    await prisma.course.upsert({
+      where: { slug: draft.slug },
+      update: {},
+      create: { ...draft, status: "DRAFT", price: 0, instructorId: haseeb.id, materialsUrl: `https://github.com/haseeb-raza-13/${repo}` },
+    });
+  }
+  console.log("✅ Course materials linked");
 
   // ─── Sample Blog Posts ────────────────────────────────────────
   const existingPost = await prisma.blogPost.findUnique({
