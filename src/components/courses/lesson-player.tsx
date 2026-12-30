@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Award, CheckCircle2, Circle, ExternalLink, Play, FileText, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 
 interface Lesson { id: string; title: string; type: string; videoUrl?: string | null; content?: string | null; order: number; isFree: boolean; }
@@ -45,13 +45,15 @@ export function LessonPlayer({ course, currentLesson, completedLessonIds, materi
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lessonId: currentLesson.id }),
-      });
-      if (res.ok) {
+      }).catch(() => null);
+      if (res?.ok) {
         setCompleted(new Set([...completed, currentLesson.id]));
         toast({ title: "Lesson completed!", variant: "success" });
         if (nextLesson) {
           router.push(`/courses/${course.slug}/learn?lesson=${nextLesson.id}`);
         }
+      } else {
+        await toastError(res);
       }
     } finally {
       setMarking(false);
