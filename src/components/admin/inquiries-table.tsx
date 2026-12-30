@@ -38,7 +38,8 @@ export function InquiriesTable({ initialInquiries }: { initialInquiries: Inquiry
       const res = await fetch(`/api/inquiries/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status, adminNotes: notes[id] ?? inquiries.find((i) => i.id === id)?.adminNotes }),
+        // Unedited notes are undefined, so they are left out and the saved ones stay.
+        body: JSON.stringify({ status, adminNotes: notes[id] }),
       });
       if (res.ok) {
         const updated = await res.json();
@@ -53,11 +54,10 @@ export function InquiriesTable({ initialInquiries }: { initialInquiries: Inquiry
   const saveNotes = async (id: string) => {
     setSaving(id);
     try {
-      const inquiry = inquiries.find((i) => i.id === id);
       const res = await fetch(`/api/inquiries/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: inquiry?.status, adminNotes: notes[id] ?? "" }),
+        body: JSON.stringify({ adminNotes: notes[id] }),
       });
       if (res.ok) {
         const updated = await res.json();
@@ -150,7 +150,7 @@ export function InquiriesTable({ initialInquiries }: { initialInquiries: Inquiry
                       className="w-full rounded-lg bg-[#0a0f1e] border border-[#1f2937] text-white text-sm p-3 resize-none focus:outline-none focus:border-[#D44500] transition-colors"
                       rows={3}
                       placeholder="Add internal notes..."
-                      defaultValue={inq.adminNotes ?? ""}
+                      defaultValue={notes[inq.id] ?? inq.adminNotes ?? ""}
                       onChange={(e) => setNotes((prev) => ({ ...prev, [inq.id]: e.target.value }))}
                     />
                     <button
