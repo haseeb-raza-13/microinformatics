@@ -19,7 +19,6 @@ export default async function DashboardPage() {
         },
       },
       orderBy: { enrolledAt: "desc" },
-      take: 5,
     }),
     prisma.certificate.count({ where: { userId: session.user.id } }),
   ]);
@@ -78,7 +77,7 @@ export default async function DashboardPage() {
               <Link href="/courses" className="text-[#D44500] hover:underline">Browse courses</Link>
             </div>
           ) : (
-            enrollmentData.map((e) => (
+            enrollmentData.slice(0, 5).map((e) => (
               <div key={e.id} className="rounded-xl border border-[#1f2937] bg-[#111827] p-4 flex items-center gap-4">
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-white text-sm truncate">{e.course.title}</p>
