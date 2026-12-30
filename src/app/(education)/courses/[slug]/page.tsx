@@ -40,7 +40,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
         include: {
           lessons: {
             orderBy: { order: "asc" },
-            select: { id: true, title: true, slug: true, type: true, duration: true, isFree: true },
+            select: { id: true, title: true, slug: true, type: true, duration: true },
           },
         },
       },

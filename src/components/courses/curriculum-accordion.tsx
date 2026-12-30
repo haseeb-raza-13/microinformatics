@@ -10,7 +10,6 @@ interface Lesson {
   slug: string;
   type: string;
   duration?: number | null;
-  isFree: boolean;
 }
 
 interface Section {
@@ -52,7 +51,6 @@ export function CurriculumAccordion({ sections, isEnrolled }: CurriculumAccordio
           {open === section.id && (
             <div className="bg-paper">
               {section.lessons.map((lesson) => {
-                const canAccess = isEnrolled || lesson.isFree;
                 const Icon = lesson.type === "VIDEO" ? Play : FileText;
                 return (
                   <div
@@ -61,18 +59,13 @@ export function CurriculumAccordion({ sections, isEnrolled }: CurriculumAccordio
                   >
                     <div className="flex items-center gap-3">
                       <Icon className="w-4 h-4 text-muted shrink-0" />
-                      <span className={cn("text-base", canAccess ? "text-body" : "text-muted")}>
+                      <span className={cn("text-base", isEnrolled ? "text-body" : "text-muted")}>
                         {lesson.title}
                       </span>
-                      {lesson.isFree && !isEnrolled && (
-                        <span className="px-2 py-0.5 rounded-full text-sm bg-ember/20 text-primary border border-ember/30">
-                          Preview
-                        </span>
-                      )}
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted">
                       {lesson.duration && <span>{formatDuration(lesson.duration / 3600)}</span>}
-                      {!canAccess && <Lock className="w-3.5 h-3.5" />}
+                      {!isEnrolled && <Lock className="w-3.5 h-3.5" />}
                     </div>
                   </div>
                 );
