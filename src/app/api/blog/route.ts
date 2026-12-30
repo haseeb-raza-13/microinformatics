@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { blogPostSchema } from "@/lib/validations";
-import { slugify } from "@/lib/utils";
+import { slugFromTitle } from "@/lib/utils";
 import { forbidden, getAdminSession, getPagination, invalid, readJson } from "@/lib/api";
 
 export async function GET(req: NextRequest) {
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { title, excerpt, content, coverImageUrl, status, featured, tags, category } = parsed.data;
-  const slug = parsed.data.slug ?? slugify(title);
+  const slug = parsed.data.slug ?? slugFromTitle(title, "post");
 
   // Ensure slug is unique
   const existing = await prisma.blogPost.findUnique({ where: { slug } });

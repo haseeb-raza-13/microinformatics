@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast, toastError } from "@/components/ui/toaster";
-import { slugify } from "@/lib/utils";
+import { slugFromTitle, slugify } from "@/lib/utils";
 
 const schema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
@@ -65,7 +65,7 @@ export function BlogForm({ post }: { post?: BlogPost }) {
     try {
       const payload = {
         ...data,
-        slug: post?.slug ?? slugify(data.title),
+        slug: post?.slug ?? slugFromTitle(data.title, "post"),
         tags: data.tags ? data.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
       };
 
@@ -125,7 +125,7 @@ export function BlogForm({ post }: { post?: BlogPost }) {
           <Input placeholder="Post title" error={!!errors.title} {...register("title")} />
           {errors.title && <p className="text-xs text-[#ef4444]">{errors.title.message}</p>}
           {title && !post && (
-            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title)}</span></p>
+            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title).length >= 3 ? slugify(title) : "created automatically"}</span></p>
           )}
         </div>
 

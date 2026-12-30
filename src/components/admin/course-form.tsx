@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast, toastError } from "@/components/ui/toaster";
-import { slugify } from "@/lib/utils";
+import { slugFromTitle, slugify } from "@/lib/utils";
 
 const schema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
@@ -89,7 +89,7 @@ export function CourseForm({ course }: { course?: Course }) {
     try {
       const payload = {
         ...data,
-        slug: course?.slug ?? slugify(data.title),
+        slug: course?.slug ?? slugFromTitle(data.title, "course"),
         whatYouLearn: data.whatYouLearn
           ? data.whatYouLearn.split("\n").map((s) => s.trim()).filter(Boolean)
           : [],
@@ -155,7 +155,7 @@ export function CourseForm({ course }: { course?: Course }) {
           <Input placeholder="Course title" error={!!errors.title} {...register("title")} />
           {errors.title && <p className="text-xs text-[#ef4444]">{errors.title.message}</p>}
           {title && !course && (
-            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title)}</span></p>
+            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title).length >= 3 ? slugify(title) : "created automatically"}</span></p>
           )}
         </div>
 

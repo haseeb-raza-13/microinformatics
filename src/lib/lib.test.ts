@@ -6,7 +6,7 @@ import { hasCourseAccess } from "./access";
 import { parseDatabaseUrl } from "./db-adapter";
 import { rateLimit } from "./rate-limit";
 import { safeCallbackPath } from "./safe-redirect";
-import { escapeHtml, toStringArray } from "./utils";
+import { escapeHtml, slugFromTitle, toStringArray } from "./utils";
 import {
   accountSchema, courseSchema, courseUpdateSchema, teamMemberSchema, uploadSchema,
 } from "./validations";
@@ -66,6 +66,10 @@ describe("helpers", () => {
   it("rate limits, then resets", () => {
     expect([1, 2, 3].map(() => rateLimit("k", 2, 1000, 0))).toEqual([true, true, false]);
     expect(rateLimit("k", 2, 1000, 1000)).toBe(true);
+  });
+  it("always makes a usable web address", () => {
+    expect(slugFromTitle("Intro to Python!", "post")).toBe("intro-to-python");
+    expect(slugFromTitle("حیاتیات کا تعارف", "post")).toMatch(/^post-\d+$/);
   });
   it("escapes HTML in emails", () => {
     expect(escapeHtml(`<a href="x">&'`)).toBe("&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
