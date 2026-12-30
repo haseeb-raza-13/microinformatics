@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { isExternalImage } from "@/constants/images";
 import { Clock, Users, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency, formatDuration } from "@/lib/utils";
@@ -42,7 +43,7 @@ export function CourseCard({ course }: CourseCardProps) {
         {/* Thumbnail */}
         <div className="relative aspect-video bg-paper overflow-hidden">
           {course.thumbnailUrl ? (
-            <Image src={course.thumbnailUrl} alt={course.title} fill className="object-cover" />
+            <Image src={course.thumbnailUrl} unoptimized={isExternalImage(course.thumbnailUrl)} alt={course.title} fill className="object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-sand to-paper">
               <BookOpen className="w-12 h-12 text-[#cbd5e1]" />

@@ -9,8 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
-import { slugify } from "@/lib/utils";
+import { toast, toastError } from "@/components/ui/toaster";
+import { slugFromTitle, slugify } from "@/lib/utils";
 
 const schema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
@@ -89,15 +89,11 @@ export function CourseForm({ course }: { course?: Course }) {
     try {
       const payload = {
         ...data,
-        slug: course?.slug ?? slugify(data.title),
+        slug: course?.slug ?? slugFromTitle(data.title, "course"),
         whatYouLearn: data.whatYouLearn
           ? data.whatYouLearn.split("\n").map((s) => s.trim()).filter(Boolean)
           : [],
         tags: data.tags ? data.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
-        thumbnailUrl: data.thumbnailUrl || undefined,
-        previewVideoUrl: data.previewVideoUrl || undefined,
-        longDescription: data.longDescription || undefined,
-        prerequisites: data.prerequisites || undefined,
       };
 
       const url = course ? `/api/courses/${course.id}` : "/api/courses";
@@ -124,11 +120,13 @@ export function CourseForm({ course }: { course?: Course }) {
 
   const deleteCourse = async () => {
     if (!course || !confirm("Delete this course? This cannot be undone.")) return;
-    const res = await fetch(`/api/courses/${course.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/courses/${course.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Course deleted", variant: "success" });
       router.push("/admin/courses");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 
@@ -157,7 +155,7 @@ export function CourseForm({ course }: { course?: Course }) {
           <Input placeholder="Course title" error={!!errors.title} {...register("title")} />
           {errors.title && <p className="text-xs text-[#ef4444]">{errors.title.message}</p>}
           {title && !course && (
-            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title)}</span></p>
+            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title).length >= 3 ? slugify(title) : "created automatically"}</span></p>
           )}
         </div>
 

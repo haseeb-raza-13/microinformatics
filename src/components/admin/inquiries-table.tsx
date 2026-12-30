@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 import { formatDate } from "@/lib/utils";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
@@ -40,11 +40,13 @@ export function InquiriesTable({ initialInquiries }: { initialInquiries: Inquiry
         headers: { "Content-Type": "application/json" },
         // Unedited notes are undefined, so they are left out and the saved ones stay.
         body: JSON.stringify({ status, adminNotes: notes[id] }),
-      });
-      if (res.ok) {
+      }).catch(() => null);
+      if (res?.ok) {
         const updated = await res.json();
         setInquiries((prev) => prev.map((i) => (i.id === id ? updated : i)));
         toast({ title: "Status updated", variant: "success" });
+      } else {
+        await toastError(res);
       }
     } finally {
       setSaving(null);
@@ -58,11 +60,13 @@ export function InquiriesTable({ initialInquiries }: { initialInquiries: Inquiry
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ adminNotes: notes[id] }),
-      });
-      if (res.ok) {
+      }).catch(() => null);
+      if (res?.ok) {
         const updated = await res.json();
         setInquiries((prev) => prev.map((i) => (i.id === id ? updated : i)));
         toast({ title: "Notes saved", variant: "success" });
+      } else {
+        await toastError(res);
       }
     } finally {
       setSaving(null);

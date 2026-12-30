@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
+import { toast, toastError } from "@/components/ui/toaster";
 
 const schema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -62,22 +62,13 @@ export function TeamForm({ member }: { member?: TeamMember }) {
   const onSubmit = async (data: FormInput) => {
     setLoading(true);
     try {
-      const payload = {
-        ...data,
-        imageUrl: data.imageUrl || undefined,
-        linkedinUrl: data.linkedinUrl || undefined,
-        twitterUrl: data.twitterUrl || undefined,
-        githubUrl: data.githubUrl || undefined,
-        bio: data.bio || undefined,
-      };
-
       const url = member ? `/api/team/${member.id}` : "/api/team";
       const method = member ? "PUT" : "POST";
 
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(data),
       });
 
       if (res.ok) {
@@ -95,11 +86,13 @@ export function TeamForm({ member }: { member?: TeamMember }) {
 
   const deleteMember = async () => {
     if (!member || !confirm("Remove this team member?")) return;
-    const res = await fetch(`/api/team/${member.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/team/${member.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Member removed", variant: "success" });
       router.push("/admin/team");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 

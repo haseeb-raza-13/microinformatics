@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { isExternalImage } from "@/constants/images";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatDate, calculateReadTime, toStringArray } from "@/lib/utils";
@@ -40,7 +41,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* Cover image */}
       {post.coverImageUrl && (
         <div className="relative h-72 md:h-96 w-full">
-          <Image src={post.coverImageUrl} alt={post.title} fill className="object-cover" />
+          <Image src={post.coverImageUrl} unoptimized={isExternalImage(post.coverImageUrl)} alt={post.title} fill className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-paper via-transparent to-transparent" />
         </div>
       )}

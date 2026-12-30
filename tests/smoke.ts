@@ -129,9 +129,16 @@ async function run() {
   check("student kept out of admin", adminPage.status === 307 || adminPage.status === 403, adminPage.status);
   check("student cannot create courses", (await student.request("POST", "/api/courses", {})).status === 403);
 
+  const guard = (await guest.request("GET", "/admin/courses")).location ?? "";
+  check("sign-in returns to the requested page", new URL(guard, BASE).searchParams.get("callbackUrl") === "/admin/courses", guard);
+  await student.request("PUT", "/api/user/profile", { name: "Smoke Renamed" });
+  check("new name shows at once", (await student.request("GET", "/api/auth/session")).json?.user?.name === "Smoke Renamed");
+  await student.request("PUT", "/api/user/profile", { name: "Smoke Student" });
+
   // Enrolment and access
   check("lessons closed before enrolling", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 307);
-  check("free enrolment works", (await student.request("POST", `/api/courses/${free.id}/enroll`)).status < 300);
+  const twice = await Promise.all([1, 2, 3].map(() => student.request("POST", `/api/courses/${free.id}/enroll`)));
+  check("free enrolment works, even when sent more than once", twice.map((r) => r.status).sort().join() === "200,409,409", twice.map((r) => r.status));
   check("lessons open after enrolling", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 200);
   check("materials link shown on the course page", shows((await student.request("GET", `/courses/${free.slug}`)).text, link));
   check("materials link shown in the lessons", shows((await student.request("GET", `/courses/${free.slug}/learn`)).text, link));
@@ -194,8 +201,14 @@ async function run() {
   check("unsafe materials link refused", (await admin.request("PUT", `/api/courses/${created.json?.id}`, { materialsUrl: "javascript:alert(1)" })).status === 422);
   check("unpublished course is hidden", (await guest.request("GET", "/courses/smoke-test-course")).status === 404);
   check("admin deletes the course", (await admin.request("DELETE", `/api/courses/${created.json?.id}`)).status === 200);
+  const revenue = async () => (await admin.request("GET", "/api/admin/stats")).json?.totalRevenue;
+  const before = await revenue();
+  await db.enrollment.updateMany({ where: { user: { email: "student@smoke.test" } }, data: { paidAmount: 500 } });
+  check("refunds are not revenue", (await revenue()) === before);
   await db.user.update({ where: { email: "admin@smoke.test" }, data: { role: "STUDENT" } });
   check("removed admin loses access at once", (await admin.request("GET", "/api/inquiries")).status === 403);
+  await db.user.delete({ where: { email: "admin@smoke.test" } });
+  check("deleted user is signed out", (await admin.request("GET", "/dashboard")).status === 307);
 }
 
 async function main() {

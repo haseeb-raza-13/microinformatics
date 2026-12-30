@@ -7,7 +7,8 @@ import { accountSchema } from "@/lib/validations";
 
 export async function POST(req: NextRequest) {
   const ip = clientIp((name) => req.headers.get(name));
-  if (!rateLimit(`register:${ip}`, 20, 60 * 60 * 1000)) return tooManyRequests();
+  // A visitor can fake the address header, so there is also a limit for everyone together.
+  if (!rateLimit(`register:${ip}`, 20, 60 * 60 * 1000) || !rateLimit("register:all", 200, 60 * 60 * 1000)) return tooManyRequests();
 
   const parsed = accountSchema.safeParse(await readJson(req));
   if (!parsed.success) return invalid(parsed.error);

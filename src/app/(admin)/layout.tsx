@@ -16,7 +16,7 @@ export default async function AdminLayout({
   if (session.user.role !== "ADMIN") redirect("/dashboard?error=unauthorized");
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex">
+    <div className="min-h-screen bg-[#f8fafc] md:flex">
       <AdminSidebar />
       <main className="flex-1 md:ml-64 min-h-screen">
         <div className="p-6">{children}</div>

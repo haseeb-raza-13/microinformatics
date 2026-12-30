@@ -9,8 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toaster";
-import { slugify } from "@/lib/utils";
+import { toast, toastError } from "@/components/ui/toaster";
+import { slugFromTitle, slugify } from "@/lib/utils";
 
 const schema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
@@ -65,9 +65,8 @@ export function BlogForm({ post }: { post?: BlogPost }) {
     try {
       const payload = {
         ...data,
-        slug: post?.slug ?? slugify(data.title),
+        slug: post?.slug ?? slugFromTitle(data.title, "post"),
         tags: data.tags ? data.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
-        coverImageUrl: data.coverImageUrl || undefined,
       };
 
       const url = post ? `/api/blog/${post.id}` : "/api/blog";
@@ -94,11 +93,13 @@ export function BlogForm({ post }: { post?: BlogPost }) {
 
   const deletePost = async () => {
     if (!post || !confirm("Delete this post? This cannot be undone.")) return;
-    const res = await fetch(`/api/blog/${post.id}`, { method: "DELETE" });
-    if (res.ok) {
+    const res = await fetch(`/api/blog/${post.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
       toast({ title: "Post deleted", variant: "success" });
       router.push("/admin/blog");
       router.refresh();
+    } else {
+      await toastError(res);
     }
   };
 
@@ -124,7 +125,7 @@ export function BlogForm({ post }: { post?: BlogPost }) {
           <Input placeholder="Post title" error={!!errors.title} {...register("title")} />
           {errors.title && <p className="text-xs text-[#ef4444]">{errors.title.message}</p>}
           {title && !post && (
-            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title)}</span></p>
+            <p className="text-xs text-[#6b7280]">Slug: <span className="text-[#9ca3af]">{slugify(title).length >= 3 ? slugify(title) : "created automatically"}</span></p>
           )}
         </div>
 

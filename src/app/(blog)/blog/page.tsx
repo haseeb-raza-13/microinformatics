@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { isExternalImage } from "@/constants/images";
 import { prisma } from "@/lib/prisma";
 import { publicQuery } from "@/lib/public-query";
 import { PageHero } from "@/components/shared/page-hero";
@@ -47,7 +48,7 @@ export default async function BlogPage() {
                     <div className="grid md:grid-cols-2">
                       {featured.coverImageUrl ? (
                         <div className="relative aspect-video md:aspect-auto">
-                          <Image src={featured.coverImageUrl} alt={featured.title} fill className="object-cover" />
+                          <Image src={featured.coverImageUrl} unoptimized={isExternalImage(featured.coverImageUrl)} alt={featured.title} fill className="object-cover" />
                         </div>
                       ) : (
                         <div className="aspect-video md:aspect-auto bg-gradient-to-br from-sand to-white flex items-center justify-center">
@@ -91,7 +92,7 @@ export default async function BlogPage() {
                       <div className="rounded-3xl border border-line bg-white overflow-hidden hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
                         <div className="aspect-video relative bg-paper">
                           {post.coverImageUrl ? (
-                            <Image src={post.coverImageUrl} alt={post.title} fill className="object-cover" />
+                            <Image src={post.coverImageUrl} unoptimized={isExternalImage(post.coverImageUrl)} alt={post.title} fill className="object-cover" />
                           ) : (
                             <div className="absolute inset-0 flex items-center justify-center">
                               <span className="text-4xl font-bold gradient-text opacity-20">{post.title.charAt(0)}</span>

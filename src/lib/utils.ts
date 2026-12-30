@@ -13,6 +13,12 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** Titles without enough English letters, such as Urdu ones, get a dated address instead. */
+export function slugFromTitle(title: string, prefix: string): string {
+  const slug = slugify(title);
+  return slug.length >= 3 ? slug : `${prefix}-${Date.now()}`;
+}
+
 export function formatCurrency(amount: number, currency = "PKR"): string {
   if (amount === 0) return "Free";
   return new Intl.NumberFormat("en-US", {

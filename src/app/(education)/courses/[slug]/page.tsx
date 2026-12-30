@@ -13,7 +13,7 @@ import { EnrollButton } from "@/components/courses/enroll-button";
 import { CurriculumAccordion } from "@/components/courses/curriculum-accordion";
 import {
   Clock, Users, BookOpen, CheckCircle2, Globe,
-  BarChart2, ExternalLink
+  BarChart2, ExternalLink, Play
 } from "lucide-react";
 
 interface PageProps { params: Promise<{ slug: string }> }
@@ -40,7 +40,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
         include: {
           lessons: {
             orderBy: { order: "asc" },
-            select: { id: true, title: true, slug: true, type: true, duration: true, isFree: true },
+            select: { id: true, title: true, slug: true, type: true, duration: true },
           },
         },
       },
@@ -152,6 +152,14 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </Button>
                 )}
 
+                {course.previewVideoUrl && (
+                  <Button variant="outline" size="lg" className="w-full mt-3" asChild>
+                    <a href={course.previewVideoUrl} target="_blank" rel="noopener noreferrer">
+                      <Play className="w-4 h-4" /> Watch the preview
+                    </a>
+                  </Button>
+                )}
+
                 <Separator className="my-4" />
 
                 <div className="space-y-2 text-base text-muted">
@@ -175,6 +183,13 @@ export default async function CourseDetailPage({ params }: PageProps) {
       <div className="container-wide py-12">
         <div className="grid md:grid-cols-3 gap-10">
           <div className="md:col-span-2 space-y-10">
+            {course.longDescription && (
+              <div>
+                <h2 className="text-xl font-bold text-ink mb-4">About this course</h2>
+                <div className="prose-content" dangerouslySetInnerHTML={{ __html: course.longDescription }} />
+              </div>
+            )}
+
             {/* What you'll learn */}
             {whatYouLearn.length > 0 && (
               <div>

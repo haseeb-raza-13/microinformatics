@@ -6,6 +6,7 @@ import {
   LayoutDashboard, BookOpen, Award, User, ChevronRight
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MobileSectionNav } from "@/components/layout/mobile-section-nav";
 
 const links = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
@@ -17,7 +18,9 @@ const links = [
 export function DashboardSidebar() {
   const pathname = usePathname();
   return (
-    <aside className="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-white border-r border-[#e2e8f0] hidden md:flex flex-col">
+    <>
+    <MobileSectionNav label="Student portal" className="top-18" links={links} />
+    <aside className="fixed left-0 top-18 h-[calc(100vh-4.5rem)] w-64 bg-white border-r border-[#e2e8f0] hidden md:flex flex-col">
       <div className="p-4 border-b border-[#e2e8f0]">
         <p className="text-xs font-semibold text-[#94a3b8] uppercase tracking-wider">Student Portal</p>
       </div>
@@ -45,5 +48,6 @@ export function DashboardSidebar() {
         })}
       </nav>
     </aside>
+    </>
   );
 }

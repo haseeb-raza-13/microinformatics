@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
+import { ContinueLink } from "@/components/courses/continue-link";
 import { formatDateShort } from "@/lib/utils";
 
 export default async function DashboardCoursesPage() {
@@ -19,6 +20,7 @@ export default async function DashboardCoursesPage() {
           id: true,
           title: true,
           slug: true,
+          status: true,
           thumbnailUrl: true,
           category: true,
           level: true,
@@ -104,13 +106,7 @@ export default async function DashboardCoursesPage() {
                     <p className="text-xs text-[#6b7280]">
                       {e.completedLessons}/{e.totalLessons} lessons · Enrolled {formatDateShort(e.enrolledAt)}
                     </p>
-                    <Link
-                      href={`/courses/${e.course.slug}/learn`}
-                      className="inline-flex items-center gap-1 text-xs text-[#D44500] hover:text-[#60a5fa] font-medium"
-                    >
-                      {e.pct === 0 ? "Start" : e.pct === 100 ? "Review" : "Continue"}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    <ContinueLink enrollment={e} />
                   </div>
                 </div>
               </div>

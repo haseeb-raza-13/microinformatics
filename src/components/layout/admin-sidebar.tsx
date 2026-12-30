@@ -7,6 +7,7 @@ import {
   MessageSquare, GraduationCap, Users, ChevronRight, Home, Award
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MobileSectionNav } from "@/components/layout/mobile-section-nav";
 
 const links = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
@@ -23,6 +24,8 @@ const links = [
 export function AdminSidebar() {
   const pathname = usePathname();
   return (
+    <>
+    <MobileSectionNav label="Admin" className="top-0" links={[...links, { href: "/", label: "Back to Site", icon: Home, exact: true }]} />
     <aside className="fixed left-0 top-0 h-screen w-64 bg-white border-r border-[#e2e8f0] hidden md:flex flex-col">
       {/* Logo */}
       <div className="p-5 border-b border-[#e2e8f0]">
@@ -70,5 +73,6 @@ export function AdminSidebar() {
         </Link>
       </div>
     </aside>
+    </>
   );
 }

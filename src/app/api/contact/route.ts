@@ -7,7 +7,8 @@ import { contactSchema } from "@/lib/validations";
 
 export async function POST(req: NextRequest) {
   const ip = clientIp((name) => req.headers.get(name));
-  if (!rateLimit(`contact:${ip}`, 10, 60 * 60 * 1000)) return tooManyRequests();
+  // A visitor can fake the address header, so there is also a limit for everyone together.
+  if (!rateLimit(`contact:${ip}`, 10, 60 * 60 * 1000) || !rateLimit("contact:all", 100, 60 * 60 * 1000)) return tooManyRequests();
 
   const parsed = contactSchema.safeParse(await readJson(req));
   if (!parsed.success) return invalid(parsed.error);
