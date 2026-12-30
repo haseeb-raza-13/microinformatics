@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Reads its own data files, so it must not be bundled.
+  serverExternalPackages: ["pdfkit"],
   images: {
     remotePatterns: [
       { hostname: "res.cloudinary.com" },

@@ -57,6 +57,7 @@ class Visitor {
 async function cleanUp() {
   const mine = { email: { endsWith: "@smoke.test" } };
   await db.lessonProgress.deleteMany({ where: { user: mine } });
+  await db.certificate.deleteMany({ where: { user: mine } });
   await db.enrollment.deleteMany({ where: { user: mine } });
   await db.inquiry.deleteMany({ where: mine });
   await db.course.deleteMany({ where: { slug: { startsWith: "smoke-test-" } } });
@@ -140,8 +141,29 @@ async function run() {
   const lessons = free.sections.flatMap((s) => s.lessons);
   check("other course's lesson refused", (await student.request("PUT", `/api/courses/${free.id}/progress`, { lessonId: paid.sections[0].lessons[0].id })).status === 404);
   let last;
+  const myCertificates = () => db.certificate.findMany({ where: { user: { email: "student@smoke.test" } } });
+  await student.request("PUT", `/api/courses/${free.id}/progress`, { lessonId: lessons[0].id });
+  await student.request("GET", "/dashboard/certificates");
+  check("no certificate before the course is finished", (await myCertificates()).length === 0);
   for (const lesson of lessons) last = await student.request("PUT", `/api/courses/${free.id}/progress`, { lessonId: lesson.id });
   check("finishing all lessons completes the course", last?.json?.finished === true && last.json.progress === 100, last?.json);
+  const [cert, ...extra] = await myCertificates();
+  check("one certificate is issued automatically", !!cert && extra.length === 0 && /^MI-\d{4}-[2-9A-Z]{6}$/.test(cert.number) && cert.recipientName === "Smoke Student", cert);
+  await student.request("PUT", `/api/courses/${free.id}/progress`, { lessonId: lessons[0].id });
+  check("finishing again gives no second certificate", (await myCertificates()).length === 1);
+  check("certificate is listed for the student", (await student.request("GET", "/dashboard/certificates")).text.includes(cert.number));
+  const pdf = await student.request("GET", `/api/certificates/${cert.number}`);
+  check("certificate PDF downloads", pdf.status === 200 && pdf.text.startsWith("%PDF-"), pdf.status);
+  check("visitors cannot download the PDF", (await guest.request("GET", `/api/certificates/${cert.number}`)).status === 401);
+  const verified = await guest.request("GET", `/verify?id=${cert.number.toLowerCase()}`);
+  check("public page confirms the certificate", verified.text.includes("This certificate is genuine") && verified.text.includes("Smoke Student"));
+  check("public page hides the email", !verified.text.toLowerCase().includes("student@smoke.test"));
+  check("unknown number is not confirmed", (await guest.request("GET", "/verify?id=MI-2026-000000")).text.includes("No certificate has this number"));
+  check("student cannot change certificates", (await student.request("PATCH", `/api/admin/certificates/${cert.id}`, { revoked: false })).status === 403);
+  await db.certificate.delete({ where: { id: cert.id } });
+  await student.request("GET", "/dashboard/certificates");
+  check("earlier finishers receive theirs", (await myCertificates()).length === 1);
+
   await db.enrollment.updateMany({ where: { courseId: free.id, user: { email: "student@smoke.test" } }, data: { status: "REFUNDED" } });
   check("refunded student loses access", (await student.request("GET", `/courses/${free.slug}/learn`)).status === 307);
   check("refunded student loses the materials link", !shows((await student.request("GET", `/courses/${free.slug}`)).text, link));
@@ -149,10 +171,18 @@ async function run() {
   // Admin
   await db.user.create({ data: { name: "Smoke Admin", email: "admin@smoke.test", role: "ADMIN", password: await bcrypt.hash(PASSWORD, 12) } });
   check("admin signs in", (await admin.login("admin@smoke.test", PASSWORD))?.role === "ADMIN");
-  for (const path of ["/admin", "/admin/courses", `/admin/courses/${free.id}`, "/admin/blog", "/admin/services", "/admin/team", "/admin/inquiries"]) {
+  for (const path of ["/admin", "/admin/courses", `/admin/courses/${free.id}`, "/admin/blog", "/admin/services", "/admin/team", "/admin/inquiries", "/admin/certificates"]) {
     const res = await admin.request("GET", path);
     check(`page ${path.replace(free.id, "[id]")}`, res.status === 200, res.status);
   }
+  const [issued] = await db.certificate.findMany({ where: { user: { email: "student@smoke.test" } } });
+  const patch = (body: object) => admin.request("PATCH", `/api/admin/certificates/${issued.id}`, body);
+  check("other students cannot read it", (await (async () => { const other = new Visitor(); await guest.request("POST", "/api/auth/register", { name: "Other Student", email: "other@smoke.test", password: PASSWORD }); await other.login("other@smoke.test", PASSWORD); return other.request("GET", `/api/certificates/${issued.number}`); })()).status === 404);
+  check("admin corrects the name", (await patch({ recipientName: "Corrected Name" })).json?.recipientName === "Corrected Name");
+  check("admin withdraws it", (await patch({ revoked: true, reason: "Test" })).status === 200);
+  const withdrawn = (await guest.request("GET", `/verify?id=${issued.number}`)).text;
+  check("public page shows it as withdrawn", withdrawn.includes("has been withdrawn") && !withdrawn.includes("This certificate is genuine"));
+  check("withdrawn PDF is refused", (await student.request("GET", `/api/certificates/${issued.number}`)).status === 410);
   const created = await admin.request("POST", "/api/courses", {
     title: "Smoke test course", slug: "smoke-test-course", description: "Created by the automated test.", category: "AI", level: "BEGINNER", price: 1500, tags: ["smoke"], featured: true,
   });

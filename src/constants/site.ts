@@ -24,6 +24,8 @@ export const siteConfig = {
     { name: "Dr. Saeed Anwar", role: "Director" },
     { name: "Muhammad Rizwan Haider", role: "Director" },
   ],
+  /** Printed on certificates. */
+  certificateSigner: { name: "Haseeb Raza", role: "Chief Executive Officer" },
   incubators: [
     {
       name: "National Incubation Center Faisalabad",

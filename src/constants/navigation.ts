@@ -36,6 +36,7 @@ export const footerNav = [
       { label: "Internships", href: "/internships" },
       { label: "Events", href: "/events" },
       { label: "Chapters", href: "/chapters" },
+      { label: "Check a certificate", href: "/verify" },
     ],
   },
   {

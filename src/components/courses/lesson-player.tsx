@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CheckCircle2, Circle, ExternalLink, Play, FileText, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
+import { Award, CheckCircle2, Circle, ExternalLink, Play, FileText, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "@/components/ui/toaster";
@@ -19,9 +19,10 @@ interface Props {
   completedLessonIds: Set<string>;
   userId: string;
   materialsUrl: string | null;
+  offersCertificate: boolean;
 }
 
-export function LessonPlayer({ course, currentLesson, completedLessonIds, materialsUrl }: Props) {
+export function LessonPlayer({ course, currentLesson, completedLessonIds, materialsUrl, offersCertificate }: Props) {
   const router = useRouter();
   const [completed, setCompleted] = useState(new Set(completedLessonIds));
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -139,6 +140,17 @@ export function LessonPlayer({ course, currentLesson, completedLessonIds, materi
         </div>
 
         <div className="max-w-3xl mx-auto p-6">
+          {offersCertificate && totalLessons > 0 && completedCount >= totalLessons && (
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gold p-5 text-ink">
+              <div>
+                <p className="text-lg font-bold">You finished this course</p>
+                <p>Your certificate is ready.</p>
+              </div>
+              <Button variant="gradient" asChild>
+                <Link href="/dashboard/certificates"><Award className="w-4 h-4" /> Get your certificate</Link>
+              </Button>
+            </div>
+          )}
           {materialsUrl && (
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#1f2937] bg-[#111827] p-5">
               <div>

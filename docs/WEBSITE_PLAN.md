@@ -122,7 +122,7 @@ The company account is not live yet, so this comes in steps:
 Prices are stored in PKR. Access is granted only after a payment is verified on the server, never because the browser returned to a "success" page.
 
 ### Certificates
-- Issued after the course's real requirements are met (attendance, quiz, project or instructor approval).
+- Decided by the owner on 30 December 2026: issued automatically as a "Certificate of Completion" when a student finishes every lesson of a course whose lessons all have content.
 - Unique ID such as `MI-2027-AB12CD`, with a QR code and downloadable PDF.
 - Public checker at `microinformatics.org/verify` showing name, programme, date and status (valid or revoked), and no contact details.
 - Admins can issue in bulk for an event, correct, or revoke, with a record of who did it.

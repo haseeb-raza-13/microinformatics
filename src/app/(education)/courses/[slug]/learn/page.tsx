@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { LessonPlayer } from "@/components/courses/lesson-player";
+import { offersCertificate } from "@/lib/certificates";
 import { hasCourseAccess } from "@/lib/access";
 
 interface PageProps {
@@ -65,6 +66,7 @@ export default async function LearnPage({ params, searchParams }: PageProps) {
       completedLessonIds={completedLessonIds}
       userId={session.user.id}
       materialsUrl={materialsUrl || null}
+      offersCertificate={offersCertificate(course.sections.flatMap((s) => s.lessons))}
     />
   );
 }

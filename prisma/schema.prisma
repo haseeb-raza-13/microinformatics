@@ -218,7 +218,15 @@ model Certificate {
   userId         String
   courseId       String
   issuedAt       DateTime @default(now())
-  certificateUrl String?  @db.Text
+  /// Public number such as MI-2027-AB12CD
+  number         String   @unique
+  /// Copied when issued, so later profile or course edits do not change it
+  recipientName  String
+  courseTitle    String
+  revokedAt      DateTime?
+  revokedReason  String?  @db.Text
+  /// Administrator who last corrected or revoked it
+  changedById    String?
 
   user   User   @relation(fields: [userId], references: [id])
   course Course @relation(fields: [courseId], references: [id])

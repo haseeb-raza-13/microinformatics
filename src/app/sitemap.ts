@@ -5,7 +5,7 @@ import { publicQuery } from "@/lib/public-query";
 
 export const dynamic = "force-dynamic";
 
-const paths = ["", "/courses", "/internships", "/events", "/chapters", "/about", ...(siteConfig.showTeam ? ["/team"] : []), "/partners", "/startup", "/services", "/blog", "/contact", "/privacy", "/terms"];
+const paths = ["", "/courses", "/internships", "/events", "/chapters", "/about", ...(siteConfig.showTeam ? ["/team"] : []), "/partners", "/startup", "/services", "/blog", "/contact", "/verify", "/privacy", "/terms"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const found = await publicQuery(() => Promise.all([

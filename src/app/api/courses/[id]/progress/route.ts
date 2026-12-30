@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { issueEarnedCertificates } from "@/lib/certificates";
 import { hasCourseAccess } from "@/lib/access";
 import { invalid, readJson } from "@/lib/api";
 
@@ -46,8 +47,6 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     }),
   ]);
 
-  // Finishing the lessons does not issue a certificate by itself. Certificates
-  // need the course requirements to be checked and are issued separately.
   const finished = completedLessons >= totalLessons;
   if (finished && enrollment?.status === "ACTIVE") {
     await prisma.enrollment.update({
@@ -55,6 +54,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       data: { status: "COMPLETED", completedAt: new Date() },
     });
   }
+
+  if (finished) await issueEarnedCertificates(session.user.id);
 
   return NextResponse.json({
     success: true,

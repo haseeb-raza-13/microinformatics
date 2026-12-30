@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, BookOpen, FileText, Briefcase, Users2,
-  MessageSquare, GraduationCap, Users, ChevronRight, Home
+  MessageSquare, GraduationCap, Users, ChevronRight, Home, Award
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,7 @@ const links = [
   { href: "/admin/services", label: "Services", icon: Briefcase },
   { href: "/admin/team", label: "Team", icon: Users2 },
   { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
+  { href: "/admin/certificates", label: "Certificates", icon: Award },
   { href: "/admin/enrollments", label: "Enrollments", icon: GraduationCap },
   { href: "/admin/users", label: "Users", icon: Users },
 ];

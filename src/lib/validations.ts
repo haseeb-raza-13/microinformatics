@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isPrintableName } from "./certificate-name";
 
 // Plain z.url() also accepts schemes such as javascript:, so restrict to web links.
 const webUrl = z.string().regex(/^https?:\/\/\S+$/i, "Enter a valid http(s) link").max(2000);
@@ -150,6 +151,14 @@ export const inquiryUpdateSchema = z.object({
   status: z.enum(["NEW", "IN_PROGRESS", "RESOLVED"]).optional(),
   adminNotes: z.string().max(5000).nullish(),
 });
+
+export const certificateUpdateSchema = z
+  .object({
+    recipientName: z.string().trim().refine(isPrintableName, "Use English letters for the name").optional(),
+    revoked: z.boolean().optional(),
+    reason: z.string().trim().max(500).optional(),
+  })
+  .refine((d) => d.recipientName !== undefined || d.revoked !== undefined, "Nothing to change");
 
 export const profileSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),

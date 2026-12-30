@@ -50,6 +50,7 @@ first administrator and the starter courses. If it does not rebuild by itself, p
 - Sign in as the administrator
 - Send a contact message and confirm that the email arrives
 - Register as a student, join the free course and open its materials
+- Finish the course, download the certificate and scan its QR code
 - Then delete `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` from the app's variables
 
 ## Afterwards

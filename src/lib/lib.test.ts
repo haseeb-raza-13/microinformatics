@@ -1,3 +1,4 @@
+import { isPrintableName } from "./certificate-name";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { hasCourseAccess } from "./access";
@@ -73,6 +74,13 @@ describe("helpers", () => {
       host: "127.0.0.1", port: 3306, user: "u", password: "p@ss", database: "db",
     });
     expect(() => parseDatabaseUrl("postgresql://u:p@h/db")).toThrow(/mysql/);
+  });
+});
+
+describe("certificates", () => {
+  it("accepts names the font can print and refuses others", () => {
+    for (const name of ["Haseeb Raza", "Dr. Ayşe O'Neill-Khan", "José Núñez"]) expect(isPrintableName(name)).toBe(true);
+    for (const name of ["حسیب رضا", "Ali 😀", "x", "<b>Ali</b>"]) expect(isPrintableName(name)).toBe(false);
   });
 });
 
