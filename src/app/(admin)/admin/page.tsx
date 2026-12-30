@@ -28,7 +28,7 @@ export default async function AdminDashboardPage() {
     prisma.course.count(),
     prisma.course.count({ where: { status: "PUBLISHED" } }),
     prisma.enrollment.count(),
-    prisma.enrollment.aggregate({ _sum: { paidAmount: true } }),
+    prisma.enrollment.aggregate({ _sum: { paidAmount: true }, where: { status: { not: "REFUNDED" } } }),
     prisma.inquiry.count(),
     prisma.inquiry.count({ where: { status: "NEW" } }),
     prisma.blogPost.count({ where: { status: "PUBLISHED" } }),

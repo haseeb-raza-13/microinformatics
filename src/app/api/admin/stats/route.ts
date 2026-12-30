@@ -19,7 +19,7 @@ export async function GET() {
     prisma.user.count(),
     prisma.course.count(),
     prisma.enrollment.count(),
-    prisma.enrollment.aggregate({ _sum: { paidAmount: true } }),
+    prisma.enrollment.aggregate({ _sum: { paidAmount: true }, where: { status: { not: "REFUNDED" } } }),
     prisma.inquiry.count(),
     prisma.inquiry.count({ where: { status: "NEW" } }),
     prisma.course.count({ where: { status: "PUBLISHED" } }),
