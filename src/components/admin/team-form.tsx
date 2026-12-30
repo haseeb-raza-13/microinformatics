@@ -62,22 +62,13 @@ export function TeamForm({ member }: { member?: TeamMember }) {
   const onSubmit = async (data: FormInput) => {
     setLoading(true);
     try {
-      const payload = {
-        ...data,
-        imageUrl: data.imageUrl || undefined,
-        linkedinUrl: data.linkedinUrl || undefined,
-        twitterUrl: data.twitterUrl || undefined,
-        githubUrl: data.githubUrl || undefined,
-        bio: data.bio || undefined,
-      };
-
       const url = member ? `/api/team/${member.id}` : "/api/team";
       const method = member ? "PUT" : "POST";
 
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(data),
       });
 
       if (res.ok) {

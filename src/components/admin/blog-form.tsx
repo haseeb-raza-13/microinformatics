@@ -67,7 +67,6 @@ export function BlogForm({ post }: { post?: BlogPost }) {
         ...data,
         slug: post?.slug ?? slugify(data.title),
         tags: data.tags ? data.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
-        coverImageUrl: data.coverImageUrl || undefined,
       };
 
       const url = post ? `/api/blog/${post.id}` : "/api/blog";

@@ -94,10 +94,6 @@ export function CourseForm({ course }: { course?: Course }) {
           ? data.whatYouLearn.split("\n").map((s) => s.trim()).filter(Boolean)
           : [],
         tags: data.tags ? data.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
-        thumbnailUrl: data.thumbnailUrl || undefined,
-        previewVideoUrl: data.previewVideoUrl || undefined,
-        longDescription: data.longDescription || undefined,
-        prerequisites: data.prerequisites || undefined,
       };
 
       const url = course ? `/api/courses/${course.id}` : "/api/courses";
