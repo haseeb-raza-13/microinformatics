@@ -77,13 +77,14 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) token.id = user.id;
-      // Read the role every time so removing someone's access works immediately.
+      // Read these every time, so a new name shows and removed access works immediately.
       if (token.id) {
         const dbUser = await prisma.user.findUnique({
           where: { id: token.id },
-          select: { role: true },
+          select: { role: true, name: true },
         });
         token.role = dbUser?.role;
+        token.name = dbUser?.name;
         if (!dbUser) token.id = undefined;
       }
       return token;
@@ -92,6 +93,7 @@ export const authOptions: NextAuthOptions = {
       // An empty session counts as signed out. This happens when the account was deleted.
       if (!token.id) return {} as Session;
       session.user.id = token.id;
+      session.user.name = token.name;
       session.user.role = token.role ?? "";
       return session;
     },
