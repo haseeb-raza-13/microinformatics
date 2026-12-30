@@ -18,6 +18,8 @@ export default withAuth(
     return NextResponse.next();
   },
   {
+    // Without this the visitor goes through another address that turns the return link into a full URL, which the sign-in page refuses.
+    pages: { signIn: "/login" },
     callbacks: {
       authorized: ({ token, req }) => {
         const { pathname } = req.nextUrl;
