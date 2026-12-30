@@ -136,7 +136,7 @@ async function run() {
   // Admin
   await db.user.create({ data: { name: "Smoke Admin", email: "admin@smoke.test", role: "ADMIN", password: await bcrypt.hash(PASSWORD, 12) } });
   check("admin signs in", (await admin.login("admin@smoke.test", PASSWORD))?.role === "ADMIN");
-  for (const path of ["/admin", "/admin/courses", `/admin/courses/${free.id}`, "/admin/blog", "/admin/services", "/admin/team", "/admin/inquiries"]) {
+  for (const path of ["/admin", "/admin/courses", `/admin/courses/${free.id}`, "/admin/blog", "/admin/services", "/admin/team", "/admin/inquiries", "/admin/users", "/admin/enrollments"]) {
     const res = await admin.request("GET", path);
     check(`page ${path.replace(free.id, "[id]")}`, res.status === 200, res.status);
   }
