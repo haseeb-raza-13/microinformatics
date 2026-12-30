@@ -51,7 +51,7 @@ The April version in this folder has about 8,000 lines: public pages, login, stu
 | Public email | hr@microinformatics.org |
 | Leadership | Haseeb Raza (CEO), Muhammad Subhan (Director Human Resource), Dr. Saeed Anwar (Director), Muhammad Rizwan Haider (Director) |
 
-Still open: the Beaconhouse campus (Faisalabad or Islamabad) and which bootcamps are open for registration.
+Beaconhouse International College is the Faisalabad campus. Still open: which bootcamps are open for registration.
 
 ## 3. Lessons from the reference platforms
 

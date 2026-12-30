@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const milestones = [
   { year: "2024", events: ["Microinformatics founded, with first cohorts in bioinformatics, AI and data science"] },
   { year: "2025", events: ["Annual Internship started", "Summer MLOps Internship with London AI Academy", "Next-Generation Sequencing Technologies course launched", "SepDX diagnostics research spun off"] },
-  { year: "2026", events: ["Featured at the National Incubation Center Festival of Art", "Featured and supported by Fauji Fertilizer Company", "Incubated at Beaconhouse International College"] },
+  { year: "2026", events: ["Featured at the National Incubation Center Faisalabad", "Incubated at and featured by Beaconhouse International College Faisalabad"] },
 ];
 
 export default function AboutPage() {

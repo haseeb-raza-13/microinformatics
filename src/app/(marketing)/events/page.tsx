@@ -45,7 +45,7 @@ export default function EventsPage() {
       <section className="bg-sand">
         <div className="container-wide py-20">
           <SectionHeader title="Where we have been" className="mb-6" />
-          <p className="text-lg text-body max-w-2xl">In 2026 we were featured at the National Incubation Center Festival of Art, and featured and supported by Fauji Fertilizer Company.</p>
+          <p className="text-lg text-body max-w-2xl">In 2026 we were featured at the National Incubation Center Faisalabad and by Beaconhouse International College Faisalabad.</p>
         </div>
       </section>
 
