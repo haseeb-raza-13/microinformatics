@@ -16,6 +16,8 @@ export const siteConfig = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/microinformatics/" },
     { label: "Instagram", href: "https://www.instagram.com/microinformatics_updates/" },
   ] as { label: string; href: string }[],
+  /** Set to true to bring back the team page and its links. */
+  showTeam: false as boolean,
   leadership: [
     { name: "Haseeb Raza", role: "Chief Executive Officer" },
     { name: "Muhammad Subhan", role: "Director Human Resource" },

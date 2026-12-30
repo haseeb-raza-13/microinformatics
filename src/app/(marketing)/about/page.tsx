@@ -52,7 +52,11 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
-      <CtaBand title="Meet the people behind it" description="A small team of scientists, engineers and educators." href="/team" label="Our team" />
+      {siteConfig.showTeam ? (
+        <CtaBand title="Meet the people behind it" description="A small team of scientists, engineers and educators." href="/team" label="Our team" />
+      ) : (
+        <CtaBand title="Learn with us" description="See what we teach and find a course that fits you." href="/courses" label="Explore courses" />
+      )}
     </>
   );
 }

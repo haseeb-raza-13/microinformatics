@@ -1,8 +1,12 @@
+import { siteConfig } from "@/constants/site";
+
 export interface NavItem {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
 }
+
+const teamLink = siteConfig.showTeam ? [{ label: "Our team", href: "/team" }] : [];
 
 export const mainNav: NavItem[] = [
   { label: "Courses", href: "/courses" },
@@ -14,7 +18,7 @@ export const mainNav: NavItem[] = [
     href: "/about",
     children: [
       { label: "About us", href: "/about" },
-      { label: "Our team", href: "/team" },
+      ...teamLink,
       { label: "Partners", href: "/partners" },
       { label: "SepDX research", href: "/startup" },
       { label: "Services", href: "/services" },
@@ -38,7 +42,7 @@ export const footerNav = [
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Our team", href: "/team" },
+      ...teamLink,
       { label: "Partners", href: "/partners" },
       { label: "SepDX research", href: "/startup" },
       { label: "Services", href: "/services" },

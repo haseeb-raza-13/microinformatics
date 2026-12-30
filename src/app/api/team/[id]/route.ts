@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { siteConfig } from "@/constants/site";
 import { prisma } from "@/lib/prisma";
 import { forbidden, getAdminSession, invalid, readJson, writeError } from "@/lib/api";
 import { teamMemberUpdateSchema } from "@/lib/validations";
@@ -7,6 +8,8 @@ interface Params { params: Promise<{ id: string }> }
 
 export async function GET(_req: NextRequest, { params }: Params) {
   const { id } = await params;
+  if (!siteConfig.showTeam) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
   const member = await prisma.teamMember.findFirst({ where: { id, isActive: true } });
   if (!member) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json(member);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { publicQuery } from "@/lib/public-query";
 import { PageHero } from "@/components/shared/page-hero";
@@ -11,12 +12,13 @@ import { getInitials } from "@/lib/utils";
 // Reads the database, which is not available while building.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Our team",
-  description: "Meet the leadership of Microinformatics.",
-};
+export const metadata: Metadata = siteConfig.showTeam
+  ? { title: "Our team", description: "Meet the leadership of Microinformatics." }
+  : { title: "Page not found" };
 
 export default async function TeamPage() {
+  if (!siteConfig.showTeam) notFound();
+
   const saved = await publicQuery(() =>
     prisma.teamMember.findMany({ where: { isActive: true }, orderBy: { order: "asc" } })
   );

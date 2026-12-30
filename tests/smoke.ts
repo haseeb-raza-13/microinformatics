@@ -8,6 +8,7 @@ dotenv.config({ path: ".env.local", quiet: true });
 import { spawn } from "node:child_process";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { siteConfig } from "../src/constants/site";
 import { createAdapter, parseDatabaseUrl } from "../src/lib/db-adapter";
 
 const { host } = parseDatabaseUrl(process.env.DATABASE_URL);
@@ -85,7 +86,7 @@ async function run() {
   }
 
   // Public pages
-  for (const path of ["/", "/courses", `/courses/${free.slug}`, "/team", "/services", "/blog", "/services/ai-automation"]) {
+  for (const path of ["/", "/courses", `/courses/${free.slug}`, "/about", "/services", "/blog", "/services/ai-automation"]) {
     const res = await guest.request("GET", path);
     check(`page ${path}`, res.status === 200, res.status);
   }
@@ -96,6 +97,15 @@ async function run() {
   if (draft) {
     check("draft post is hidden", (await guest.request("GET", `/api/blog/${draft.id}`)).status === 404);
     check("draft filter is ignored", (await guest.request("GET", "/api/blog?status=DRAFT")).json?.posts?.length === 0);
+  }
+
+  // The team page is switched on and off in src/constants/site.ts
+  check("team page matches its setting", (await guest.request("GET", "/team")).status === (siteConfig.showTeam ? 200 : 404));
+  if (!siteConfig.showTeam) {
+    check("team names are not public", (await guest.request("GET", "/api/team")).json?.length === 0);
+    for (const path of ["/", "/about", "/contact", "/sitemap.xml"]) {
+      check(`no team link on ${path}`, !/\/team["<]/.test((await guest.request("GET", path)).text));
+    }
   }
 
   // Contact form

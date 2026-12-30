@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { siteConfig } from "@/constants/site";
 import { prisma } from "@/lib/prisma";
 import { teamMemberSchema } from "@/lib/validations";
 import { forbidden, getAdminSession, invalid, readJson } from "@/lib/api";
 
 export async function GET() {
+  if (!siteConfig.showTeam) return NextResponse.json([]);
+
   const members = await prisma.teamMember.findMany({
     where: { isActive: true },
     orderBy: { order: "asc" },
